@@ -3,6 +3,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -75,6 +76,8 @@ for html in sorted(ROOT.rglob('*.html')):
     for attrs in doc.images:
         if not attrs.get('alt') and 'alt' not in attrs:
             errors.append(f'{html.relative_to(ROOT)}: image missing alt attribute')
+if subprocess.run([sys.executable, str(ROOT / 'scripts/build-languages.py'), '--check']).returncode:
+    errors.append('Language pages are out of date: run python scripts/build-languages.py')
 print(f'Checked {count} local references.')
 if errors:
     print('\n'.join(errors))

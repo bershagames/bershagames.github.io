@@ -1,9 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://bershagames.github.io/</loc></url>
+  <url><loc>https://bershagames.github.io/en/</loc></url>
+  <url><loc>https://bershagames.github.io/de/</loc></url>
+  <url><loc>https://bershagames.github.io/fr/</loc></url>
   <url><loc>https://bershagames.github.io/games/block-merge-rush/</loc></url>
+  <url><loc>https://bershagames.github.io/en/games/block-merge-rush/</loc></url>
+  <url><loc>https://bershagames.github.io/de/games/block-merge-rush/</loc></url>
+  <url><loc>https://bershagames.github.io/fr/games/block-merge-rush/</loc></url>
   <url><loc>https://bershagames.github.io/games/sizinti/</loc></url>
+  <url><loc>https://bershagames.github.io/en/games/sizinti/</loc></url>
+  <url><loc>https://bershagames.github.io/de/games/sizinti/</loc></url>
+  <url><loc>https://bershagames.github.io/fr/games/sizinti/</loc></url>
   <url><loc>https://bershagames.github.io/games/transit-empire-world/</loc></url>
+  <url><loc>https://bershagames.github.io/en/games/transit-empire-world/</loc></url>
+  <url><loc>https://bershagames.github.io/de/games/transit-empire-world/</loc></url>
+  <url><loc>https://bershagames.github.io/fr/games/transit-empire-world/</loc></url>
   <url><loc>https://bershagames.github.io/privacy-policy.html</loc></url>
   <url><loc>https://bershagames.github.io/data-deletion.html</loc></url>
   <url><loc>https://bershagames.github.io/sizinti/</loc></url>
