@@ -63,22 +63,29 @@
     });
     show(wish);
   }
-  /* test form: builds the email, nothing is sent or stored by the site */
+  /* test form: posts to the studio's own Google Apps Script (scripts/test-form.gs), which mails the request; if that fails, the text to send by hand is shown */
   const form = document.querySelector('form[data-join]');
   if (form) {
     const pick = new URLSearchParams(location.search).get('oyun'), box1 = pick && [...form.oyun].find((e) => e.value === pick);
     if (box1) box1.checked = true;
     const after = form.querySelector('.after'), pre = after.querySelector('pre'), done = after.querySelector('.done');
     const bad = (id, on, e) => { form.querySelector('#e-' + id).hidden = !on; e.setAttribute('aria-invalid', String(on)); return on; };
-    form.addEventListener('submit', (ev) => {
-      ev.preventDefault();
-      const games = [...form.oyun].filter((e) => e.checked), mail = form.mail.value.trim();
-      const g = bad('oyun', !games.length, form.oyun[0]), m = bad('mail', !mail || !form.mail.checkValidity(), form.mail);
+    const send = form.querySelector('[type=submit]'), wait = form.querySelector('.wait'), sent = form.querySelector('.sent');
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault(); if (send.disabled) return;
+      const games = [...form.oyun].filter((e) => e.checked).map((e) => e.value), mail = form.mail.value.trim();
+      const g = bad('oyun', !games.length, form.oyun[0]), m = bad('mail', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) || !form.mail.checkValidity(), form.mail);
       if (g || m) { (g ? form.oyun[0] : form.mail).focus(); return; }
-      const names = games.map((e) => ({ sizinti: 'Sizinti', transit: 'Transit Empire: World' })[e.value]).join(' + ');
-      pre.textContent = 'Game / Oyun: ' + names + '\nGoogle Play: ' + mail + '\nLanguage / Dil: ' + here.toUpperCase();
-      after.hidden = false; done.hidden = true;
-      location.href = 'mailto:bershagames@gmail.com?subject=' + encodeURIComponent('Test: ' + names) + '&body=' + encodeURIComponent(pre.textContent.replace(/\n/g, '\r\n'));
+      after.hidden = true; done.hidden = true; send.disabled = true; wait.hidden = false;
+      let good = false; const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
+      try {
+        const res = await fetch(form.dataset.endpoint, { method: 'POST', body: new URLSearchParams({ oyun: games.join(','), mail, dil: here, web: form.web.value }), signal: stop.signal });
+        good = (await res.json()).ok === true;
+      } catch (_) {}
+      clearTimeout(timer); send.disabled = false; wait.hidden = true;
+      if (good) { form.classList.add('ok'); sent.hidden = false; sent.focus(); return; }
+      pre.textContent = 'Oyun / Game: ' + games.map((e) => ({ sizinti: 'Sizinti', transit: 'Transit Empire: World' })[e]).join(' + ') + '\nGoogle Play: ' + mail + '\nDil / Language: ' + here.toUpperCase();
+      after.hidden = false;
     });
     after.querySelector('.copy').addEventListener('click', () => { navigator.clipboard.writeText(pre.textContent).then(() => { done.hidden = false; }).catch(() => { getSelection().selectAllChildren(pre); }); });
   }
