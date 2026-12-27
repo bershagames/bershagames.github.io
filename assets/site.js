@@ -89,7 +89,10 @@
     });
     after.querySelector('.copy').addEventListener('click', () => { navigator.clipboard.writeText(pre.textContent).then(() => { done.hidden = false; }).catch(() => { getSelection().selectAllChildren(pre); }); });
   }
-  /* a link to a deletion section works in every language: the heading of the shown language */
-  const mark = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if (mark && mark.closest('[hidden]')) [...document.querySelectorAll('[data-del]')].find((e) => !e.closest('[hidden]'))?.scrollIntoView();
+  /* a link to a section of a document works in every language: go to the same section in the shown language */
+  const id = decodeURIComponent(location.hash.slice(1)), mark = id && document.getElementById(id);
+  if (mark && mark.closest('[hidden]')) {
+    const l = document.documentElement.lang, base = id.replace(/^(en|de|fr)-/, '').replace(/^(hesap-silme|delete)$/, 'silme');
+    document.getElementById((l === 'tr' ? '' : l + '-') + base)?.scrollIntoView();
+  }
 })();

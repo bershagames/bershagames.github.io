@@ -78,6 +78,8 @@ for html in sorted(ROOT.rglob('*.html')):
             errors.append(f'{html.relative_to(ROOT)}: image missing alt attribute')
 if subprocess.run([sys.executable, str(ROOT / 'scripts/build-languages.py'), '--check']).returncode:
     errors.append('Language pages are out of date: run python scripts/build-languages.py')
+if subprocess.run([sys.executable, str(ROOT / 'scripts/build-policies.py'), '--check']).returncode:
+    errors.append('Policy pages are out of date: run python scripts/build-policies.py')
 print(f'Checked {count} local references.')
 if errors:
     print('\n'.join(errors))
