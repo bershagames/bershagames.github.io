@@ -155,6 +155,8 @@ WAITING = {
         'page': 'Puzzle section: first 60 levels in 4 worlds, then endless puzzles in 8 more worlds; calendar in the daily section; pictures bmr-takvim, bmr-lav, bmr-neon (640x1385) are in assets/img.',
     },
     'sizinti 2.12.0': {   # goes on the site once 2.12.0 is in the closed test (2.10.0 is there now)
+        # Owner, 28 December 2026: do not write about gangs (Çete) as news or a feature, players do not have them yet.
+        # When the owner says 2.13.0 is out: change 2.10.0 to 2.13.0 in the 'scope' line of Sızıntı in scripts/policies.py, not before.
         'news': ('2.12.0', DEC,   # month it reaches the testers
                  ('Her ay yeni ödüller: Sızıntı Yolu', 'New rewards every month: Leak Road', 'Jeden Monat neue Belohnungen: Leak Road', 'De nouvelles récompenses chaque mois : Leak Road'), [
                      ('Sızıntı Yolu geldi: her ay 20 adımlık yeni bir ödül yolu.', 'Leak Road is here: a new 20-step reward road every month.', 'Leak Road ist da: jeden Monat ein neuer Belohnungspfad mit 20 Stufen.', 'Leak Road est là : chaque mois, un nouveau parcours de 20 étapes.'),
