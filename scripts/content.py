@@ -2,7 +2,6 @@
 New version of a game: add an entry at the top of its list in NEWS, then run build-news.py and build-languages.py."""
 
 DEC = ('Aralık 2026', 'December 2026', 'Dezember 2026', 'Décembre 2026')
-NOV = ('Kasım 2026', 'November 2026', 'November 2026', 'Novembre 2026')
 
 # key, icon, name (key in assets/site.js or plain text), state (key in assets/site.js or four texts), game page
 GAMES = [
@@ -52,21 +51,12 @@ NEWS = {
     ],
     'transit': [
         ('0.9.16', DEC,
-         ('Şirketini buluta yedekle', 'Back up your company to the cloud', 'Sichere deine Firma in der Cloud', 'Sauvegarde ton entreprise dans le cloud'), [
-             ('Ayarlar → Hesap bölümünden Google Play Games ile giriş yapabilirsin.', 'Sign in with Google Play Games under Settings → Account.', 'Melde dich unter Settings → Account mit Google Play Games an.', 'Connecte-toi avec Google Play Games dans Settings → Account.'),
-             ('Şirketini Google hesabına yedekle, istediğinde geri yükle.', 'Back up your company to your Google account and restore it any time.', 'Sichere deine Firma in deinem Google-Konto und stelle sie jederzeit wieder her.', 'Sauvegarde ton entreprise sur ton compte Google et restaure-la quand tu veux.'),
-             ('İkisi de isteğe bağlı, oyun hesapsız da oynanır.', 'Both are optional. You can play without an account.', 'Beides ist freiwillig, das Spiel läuft auch ohne Konto.', 'Les deux sont facultatifs : le jeu fonctionne aussi sans compte.'),
-         ]),
-        ('0.9.14', DEC,
-         ('Daha akıcı oyun', 'A smoother game', 'Läuft flüssiger', 'Un jeu plus fluide'), [
-             ('Başka uygulamadan dönünce yaşanan donma giderildi.', 'Fixed the freeze after coming back from another app.', 'Kein Einfrieren mehr, wenn du aus einer anderen App zurückkommst.', 'Le jeu ne se fige plus quand tu reviens d’une autre application.'),
-             ('Ayarlar’dan 30, 60 ya da 90 kare hızını seçebilirsin.', 'Choose 30, 60 or 90 frames per second in Settings.', 'Wähle in den Einstellungen 30, 60 oder 90 Bilder pro Sekunde.', 'Choisis 30, 60 ou 90 images par seconde dans les paramètres.'),
-             ('Büyük şirketlerde listeler ve kayıt hızlandı.', 'Lists and saving are faster in large companies.', 'Listen und Speichern sind bei großen Firmen schneller.', 'Les listes et la sauvegarde sont plus rapides dans les grandes entreprises.'),
-         ]),
-        ('0.9.12', NOV,
-         ('Hat Karnesi', 'Route report card', 'Zeugnis für jede Linie', 'Le bulletin de chaque ligne'), [
-             ('Her hattın son 7 gününü tek kartta gör: sefer, doluluk ve kâr.', 'See the last 7 days of every route on one card: trips, load and profit.', 'Sieh die letzten 7 Tage jeder Linie auf einer Karte: Fahrten, Auslastung und Gewinn.', 'Vois les 7 derniers jours de chaque ligne sur une seule carte : trajets, remplissage et bénéfice.'),
-             ('Kart, ek araç gerekip gerekmediğini söyler; aracı oradan atarsın.', 'The card tells you if a route needs another vehicle, and you can assign it right there.', 'Die Karte zeigt, ob ein weiteres Fahrzeug nötig ist, und du teilst es gleich dort zu.', 'La carte indique s’il faut un véhicule de plus, et tu l’affectes directement.'),
+         ('Hat Karnesi ve daha akıcı oyun', 'Route report and smoother play', 'Linienzeugnis und flüssigeres Spiel', 'Bulletin des lignes et jeu plus fluide'), [
+             ('Hat Karnesi, her hattın son 7 gününü özetler ve ek araç gerekip gerekmediğini söyler.', 'The route report sums up each route’s last 7 days and tells you if it needs another vehicle.', 'Das Linienzeugnis fasst die letzten 7 Tage jeder Linie zusammen und zeigt, ob ein weiteres Fahrzeug nötig ist.', 'Le bulletin résume les 7 derniers jours de chaque ligne et indique s’il faut un véhicule de plus.'),
+             ('Otobüs hattına durak eklemeden önce sefer sayısı, yolcu ve masraf farkını görürsün.', 'Before adding a bus stop, you see how trips, passengers and costs will change.', 'Bevor du eine Haltestelle hinzufügst, siehst du, wie sich Fahrten, Fahrgäste und Kosten ändern.', 'Avant d’ajouter un arrêt de bus, tu vois l’effet sur les trajets, les passagers et les coûts.'),
+             ('Oyuna geri döndüğünde sen yokken neler olduğunu ve hangi araçların seni beklediğini görürsün.', 'When you come back, you see what happened while you were away and which vehicles need you.', 'Wenn du zurückkommst, siehst du, was in deiner Abwesenheit passiert ist und welche Fahrzeuge dich brauchen.', 'À ton retour, tu vois ce qui s’est passé en ton absence et quels véhicules ont besoin de toi.'),
+             ('Altı sezon teması sırayla döner; temaya uygun seferler iki kat sezon XP kazandırır.', 'Six season themes take turns; trips that match the theme earn double season XP.', 'Sechs Saisonthemen wechseln sich ab; passende Fahrten bringen doppelte Saison-XP.', 'Six thèmes de saison se succèdent ; les trajets qui correspondent rapportent le double d’XP de saison.'),
+             ('Başka uygulamadan dönünce yaşanan uzun donma için düzeltme yapıldı; kare hızını 30, 60, 90 ya da Maks. seçebilirsin.', 'We worked on the long freeze after switching apps, and you can choose 30, 60, 90 or Max frame rate.', 'Wir haben am langen Einfrieren nach dem App-Wechsel gearbeitet, und du kannst 30, 60, 90 oder Max. Bilder pro Sekunde wählen.', 'Nous avons travaillé sur le long blocage au retour d’une autre application, et tu peux choisir 30, 60, 90 ou Max images par seconde.'),
          ]),
     ],
     'blackline': [
@@ -175,5 +165,17 @@ WAITING = {
         'faq': ('sizinti-yolu', ('Sızıntı Yolu ödülümü toplamadan ay bitti, kayboldu mu?', 'The month ended before I collected my Leak Road reward. Is it lost?', 'Der Monat ist vorbei und ich habe meine Leak-Road-Belohnung nicht abgeholt. Ist sie weg?', 'Le mois est fini et je n’ai pas récupéré ma récompense Leak Road. Est-elle perdue ?'), [
             ('Hayır, açtığın ödüller yeni ayda oyuna girince kendiliğinden verilir.', 'No, rewards you opened are given to you when you play in the new month.', 'Nein, freigeschaltete Belohnungen bekommst du, sobald du im neuen Monat spielst.', 'Non, les récompenses débloquées te sont données dès que tu joues le mois suivant.')], None),
         'page': 'New section "Sızıntı Yolu / Leak Road" with the picture (TR and EN), next to the weekly heist.',
+    },
+    'transit 0.9.17': {   # goes on the site once 0.9.17 is in the closed test
+        'news': ('0.9.17', DEC,   # month it reaches the testers
+                 ('Aktarmalı yolculuk geldi', 'Connecting passengers are here', 'Umsteigen ist da', 'Les correspondances arrivent'), [
+                     ('Bir şehirde buluşan iki yolcu hattın, uçlardaki şehirleri tek aktarmayla bağlar.', 'Two passenger routes that meet in a city now link their far ends with one change.', 'Zwei Fahrgastlinien, die sich in einer Stadt treffen, verbinden ihre Endpunkte jetzt mit einem Umstieg.', 'Deux lignes de voyageurs qui se croisent dans une ville relient leurs extrémités avec un seul changement.'),
+                     ('Otobüs, tren, hızlı tren, feribot ve uçak hatları birbirine bağlanabilir.', 'Bus, train, high-speed train, ferry and air routes can all connect.', 'Bus, Bahn, Hochgeschwindigkeitszug, Fähre und Flugzeug lassen sich miteinander verbinden.', 'Bus, train, train à grande vitesse, ferry et avion peuvent tous se connecter.'),
+                     ('Hat ve şehir ekranındaki Aktarmalar bölümü en güçlü bağlantılarını gösterir.', 'The Connections section on route and city screens shows your strongest links.', 'Der Bereich Connections bei Linien und Städten zeigt deine stärksten Verbindungen.', 'La section Connections des lignes et des villes montre tes meilleures correspondances.'),
+                     ('Yeni hat açmadan önce kaç aktarmalı yolcu getireceğini tahmini olarak görürsün.', 'Before opening a route, you see an estimate of the connecting passengers it will bring.', 'Vor dem Eröffnen einer Linie siehst du geschätzt, wie viele Umsteiger sie bringt.', 'Avant d’ouvrir une ligne, tu vois une estimation des voyageurs en correspondance.'),
+                 ]),
+        'faq': ('aktarma', ('Neden aktarmalı yolcum yok?', 'Why do I have no connecting passengers?', 'Warum habe ich keine Umsteiger?', 'Pourquoi n’ai-je pas de voyageurs en correspondance ?'), [
+            ('İki yolcu hattın aynı şehirde buluşmalı, ikisinde de araç olmalı, yol çok dolambaçlı olmamalı ve uçlar arasında doğrudan hattın bulunmamalı.', 'Two of your passenger routes must meet in the same city, both need vehicles, the trip must not be a big detour, and you must not have a direct route between the far ends.', 'Zwei deiner Fahrgastlinien müssen sich in derselben Stadt treffen, beide brauchen Fahrzeuge, die Strecke darf kein großer Umweg sein und zwischen den Endpunkten darf es keine direkte Linie geben.', 'Deux de tes lignes de voyageurs doivent se croiser dans la même ville, avoir toutes deux des véhicules, le trajet ne doit pas faire un grand détour et il ne doit pas y avoir de ligne directe entre les extrémités.')], None),
+        'page': 'New section "Aktarmalı yolculuk" with the picture (TR and EN); not tried on a real phone yet.',
     },
 }
