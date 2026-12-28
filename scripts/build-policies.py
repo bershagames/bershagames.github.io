@@ -76,7 +76,7 @@ def policy(g):
     def body(i, l):
         pre = '' if l == 'tr' else l + '-'
         toc = ''.join(f'<li><a href="#{pre}{n}">{h[i]}</a></li>' for n, h in enumerate(P.HEADS, 1))
-        out = f'<header class="polhead"><img src="/assets/img/{g["icon"]}.webp" alt="" width="76" height="76"><div><h1>{W["policy"][i].format(g["name"][i])}</h1><p class="muted">{W["updated"][i]}: {P.DATE[i]} · {g["scope"][i]}</p></div></header>'
+        out = f'<header class="polhead"><img src="/assets/img/{g["icon"]}.webp" alt="" width="76" height="76"><div><h1>{W["policy"][i].format(g["name"][i])}</h1><p class="muted">{W["updated"][i]}: {g.get("date", P.DATE)[i]} · {g["scope"][i]}</p></div></header>'
         out += f'<div class="short"><h2>{W["short"][i]}</h2>{g["short"][i]}</div><details class="toc"><summary>{W["toc"][i]}</summary><ol>{toc}</ol></details>'
         for n, (h, s) in enumerate(zip(P.HEADS, secs), 1):
             old = ANCHORS.get(g['page'], {}).get(l, {}).get(n)

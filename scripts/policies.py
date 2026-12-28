@@ -210,12 +210,35 @@ BMR = dict(
 )
 
 # ---------- Sızıntı ----------
+def swap(four, old, new):
+    """Sızıntı's own sentence in place of the one it shares with Block Merge Rush."""
+    assert all(o in x for x, o in zip(four, old)), old
+    return tuple(x.replace(o, n) for x, o, n in zip(four, old, new))
+
+
+SZ_SHORT = swap(BMR['short'],
+    ('Hediye sunucumuz küçük bir oyuncu kaydı tutar, ilerlemeni görmez.', 'Our gift server keeps a small player record and does not see your progress.', 'Unser Geschenkserver führt einen kleinen Spielereintrag und sieht deinen Fortschritt nicht.', 'Notre serveur de cadeaux garde une petite fiche de joueur et ne voit pas ta progression.'),
+    ('Hediye sunucumuz küçük bir oyuncu kaydı ve ilerlemenle ilgili birkaç sayı tutar, oyun kaydını görmez.', 'Our gift server keeps a small player record and a few numbers about your progress; it does not see your save.', 'Unser Geschenkserver führt einen kleinen Spielereintrag und einige Zahlen zu deinem Fortschritt; deinen Spielstand sieht er nicht.', 'Notre serveur de cadeaux garde une petite fiche de joueur et quelques chiffres sur ta progression ; il ne voit pas ta sauvegarde.'))
+SZ_INTRO = swap(gift_intro('2.8.0'),
+    ('Oyun ilerlemen ve kayıtların bu sunucuya gönderilmez.', 'Your progress and saves are not sent to this server.', 'Dein Fortschritt und deine Spielstände werden nicht an diesen Server gesendet.', 'Ta progression et tes sauvegardes ne lui sont pas envoyées.'),
+    ('Oyun kaydın bu sunucuya gönderilmez.', 'Your save is not sent to this server.', 'Dein Spielstand wird nicht an diesen Server gesendet.', 'Ta sauvegarde ne lui est pas envoyée.'))
+SZ_GANG = ('<b>Çete (2.12.0 ve sonrası):</b> bir çeteye katılırsan çete üyeliğin ve oyunun gönderdiği haftalık puanın. Play Games adın ve puanın çete üyelerine görünür. Çeteden istediğin an ayrılabilirsin.',
+           '<b>Gang (2.12.0 and later):</b> if you join a gang, your membership and the weekly points the game sends. Gang members can see your Play Games name and points. You can leave a gang at any time.',
+           '<b>Gang (ab 2.12.0):</b> wenn du einer Gang beitrittst, deine Mitgliedschaft und die wöchentlichen Punkte, die das Spiel sendet. Gangmitglieder sehen deinen Play-Games-Namen und deine Punkte. Du kannst die Gang jederzeit verlassen.',
+           '<b>Gang (à partir de 2.12.0) :</b> si tu rejoins un gang, ton appartenance et les points hebdomadaires envoyés par le jeu. Les membres du gang voient ton nom Play Games et tes points. Tu peux quitter un gang à tout moment.')
+SZ_PROGRESS = ('<b>Oyundaki ilerlemen (2.13.0 ve sonrası):</b> Destek verebilmek için oyundaki ilerlemeni (seviye, kredi, sızma sayısı gibi sayılar) hediye sunucumuza göndeririz. Verinin silinmesini isteyince bu da silinir.',
+               '<b>Your in-game progress (2.13.0 and later):</b> so that we can help you, the game sends your progress (numbers such as level, credits and hacks) to our gift server. It is deleted too when you ask us to delete your data.',
+               '<b>Dein Spielfortschritt (ab 2.13.0):</b> Damit wir dir helfen können, sendet das Spiel deinen Fortschritt (Zahlen wie Level, Credits und Hacks) an unseren Geschenkserver. Er wird ebenfalls gelöscht, wenn du die Löschung deiner Daten verlangst.',
+               '<b>Ta progression dans le jeu (à partir de 2.13.0) :</b> pour pouvoir t’aider, le jeu envoie ta progression (des chiffres comme le niveau, les crédits et les piratages) à notre serveur de cadeaux. Elle est aussi supprimée quand tu demandes la suppression de tes données.')
+SZ_ERASED = swap(ERASED, ('notlar, skorların ve destek mesajların', 'notes, scores and support messages', 'Notizen, Punktestände und Supportnachrichten', 'les notes, tes scores et tes messages d’assistance'),
+                 ('notlar, skorların, oyundaki ilerlemen, çete üyeliğin ve destek mesajların', 'notes, scores, in-game progress, gang membership and support messages', 'Notizen, Punktestände, Spielfortschritt, Gang-Mitgliedschaft und Supportnachrichten', 'les notes, tes scores, ta progression, ton appartenance à un gang et tes messages d’assistance'))
 Z = mailto('Sizinti%20-%20Data%20deletion')
 SIZINTI = dict(
     file='sizinti/index.html', url='/sizinti/', icon='sizinti-icon', page='sizinti',
     name=('Sızıntı: Hacker Hayatı',) + ('Sizinti: Hacker Life',) * 3,
     scope=('Bütün sürümler, en yenisi 2.10.0', 'All versions, latest 2.10.0', 'Alle Versionen, aktuell 2.10.0', 'Toutes les versions, la plus récente étant la 2.10.0'),
-    short=BMR['short'],
+    short=SZ_SHORT,
+    date=('28 Aralık 2026', 'December 28, 2026', '28. Dezember 2026', '28 décembre 2026'),
     phone=p('Oyun ilerlemen, ayarların ve işlenen satın alma fişleri telefonunda saklanır. Android yedeklemen açıksa bunlar kendi Google hesabının yedeğine girebilir; biz erişemeyiz.',
             'Your progress, settings and processed purchase receipts are stored on your phone. If Android backup is on, they may be included in your own Google account backup, which we cannot access.',
             'Fortschritt, Einstellungen und verarbeitete Kaufbelege werden auf deinem Handy gespeichert. Ist die Android-Sicherung aktiv, können sie in der Sicherung deines Google-Kontos landen; darauf haben wir keinen Zugriff.',
@@ -225,7 +248,7 @@ SIZINTI = dict(
                 ('Oyun kaydının bir kopyası Google hesabında saklanır.', 'a copy of your save is kept in your Google account;', 'wird eine Kopie deines Spielstands in deinem Google-Konto aufbewahrt;', 'une copie de ta partie est conservée dans ton compte Google ;'),
                 ('Oyun, kayıtları ayırmak için oyuncu kimliğini ve adını alır.', 'the game receives your player ID and name to keep saves apart.', 'erhält das Spiel deine Spieler-ID und deinen Namen, um Spielstände zu trennen.', 'le jeu reçoit ton identifiant et ton nom de joueur pour séparer les parties.')),
              p('Görünürlüğü ve verileri Play Games uygulamasının ayarlarından yönetebilirsin.', 'You can manage visibility and data in the settings of the Play Games app.', 'Sichtbarkeit und Daten verwaltest du in den Einstellungen der Play-Games-App.', 'Tu gères la visibilité et les données dans les réglages de l’application Play Games.')),
-    server=join(gift_intro('2.8.0'), ul(GUEST, PGSID, always('destek kodu', 'support code', 'Supportcode', 'code d’assistance'), support('2.10.0'), LOGS), NOSALE),
+    server=join(SZ_INTRO, ul(GUEST, PGSID, always('destek kodu', 'support code', 'Supportcode', 'code d’assistance'), support('2.10.0'), SZ_GANG, SZ_PROGRESS, LOGS), NOSALE),
     push=p('Bildirimler yalnızca açarsan gelir. 2.9.0 sürümünden itibaren, açtığında Google Firebase telefonundaki oyuna bir bildirim kimliği verir; bu kimlik ve oyun dilin sunucumuzda tutulur ve sadece hediye ve destek cevabı haberi için kullanılır. Bildirimde ödül ya da mesaj metni yazmaz. Oyunun ayarlarından kapatınca kimlik silinir. Oyun hatırlatıcıları telefonunda kurulur.',
            'Notifications arrive only if you turn them on. From version 2.9.0, Google Firebase then gives the game on your phone a notification ID; this ID and your game language are kept on our server and used only for news about gifts and support answers. The notification contains no reward or message text. Turning notifications off in the game settings deletes the ID. Game reminders are set on your phone.',
            'Benachrichtigungen kommen nur, wenn du sie einschaltest. Ab Version 2.9.0 vergibt Google Firebase dann eine Benachrichtigungs-ID für das Spiel auf deinem Handy; diese ID und deine Spielsprache liegen auf unserem Server und dienen nur Hinweisen zu Geschenken und Supportantworten. Belohnung und Nachrichtentext stehen nicht darin. Schaltest du sie in den Spieleinstellungen aus, wird die ID gelöscht. Spielerinnerungen werden auf deinem Handy eingerichtet.',
@@ -253,7 +276,7 @@ SIZINTI = dict(
                     f'<b>Erst Code kopieren, dann schreiben:</b> Für den Eintrag auf unserem Server sende den Supportcode ganz unten in den Einstellungen (<b>Settings</b>) an {Z}. Als Gast kopiere den Code vor dem Deinstallieren; ohne ihn finden wir den Eintrag nicht.',
                     f'<b>Copie d’abord ton code, puis écris-nous :</b> pour la fiche sur notre serveur, envoie le code d’assistance en bas des réglages (<b>Settings</b>) à {Z}. En invité, copie le code avant de désinstaller ; sans lui, nous ne pouvons pas retrouver ta fiche.'),
                    ('<b>Telefon:</b> oyunu kaldırmak ya da Android ayarlarından uygulama verilerini temizlemek telefondaki kaydı siler, bulut kaydını silmez.', '<b>Phone:</b> uninstalling the game or clearing its data in the Android settings removes the save on the phone, not the cloud save.',
-                    '<b>Handy:</b> Deinstallieren oder App-Daten in den Android-Einstellungen löschen entfernt den Spielstand auf dem Handy, nicht den in der Cloud.', '<b>Téléphone :</b> désinstaller le jeu ou effacer ses données dans les réglages Android supprime la partie du téléphone, pas la sauvegarde en ligne.'), PGS_DEL), ERASED),
+                    '<b>Handy:</b> Deinstallieren oder App-Daten in den Android-Einstellungen löschen entfernt den Spielstand auf dem Handy, nicht den in der Cloud.', '<b>Téléphone :</b> désinstaller le jeu ou effacer ses données dans les réglages Android supprime la partie du téléphone, pas la sauvegarde en ligne.'), PGS_DEL), SZ_ERASED),
 )
 
 # ---------- Transit Empire: World ----------
