@@ -147,3 +147,21 @@ FAQ = [
         ('Her oyunun içinde silme seçeneği var. Adımları tek sayfada topladık.', 'Every game has a delete option inside. All the steps are on one page.', 'Jedes Spiel hat eine Löschfunktion. Alle Schritte stehen auf einer Seite.', 'Chaque jeu a une option de suppression. Toutes les étapes sont sur une seule page.')],
      ('/data-deletion.html', ('Veri silme adımları', 'Data deletion steps', 'Schritte zum Löschen', 'Étapes de suppression'))),
 ]
+
+# Ready but NOT on the site: versions that are not open to everyone yet. On release day move the entry to the top of its game in NEWS,
+# the answer to FAQ, and do what "page" says.
+WAITING = {
+    'bmr 1.0.17': {
+        'news': ('1.0.17', DEC,   # month of the public release
+                 ('Kaçırdığın günlük bulmacaları şimdi oyna', 'Play the daily puzzles you missed', 'Hol verpasste Tagesrätsel nach', 'Rattrape les énigmes du jour manquées'), [
+                     ('Meydan okuma takvimiyle kaçırdığın günlerin bulmacasını sonradan oynayabilirsin.', 'The Challenge calendar lets you play the puzzles of the days you missed.', 'Im Kalender der Herausforderungen spielst du die Rätsel verpasster Tage nach.', 'Le calendrier des défis te permet de jouer les énigmes des jours manqués.'),
+                     ('Sonsuz bulmacalara Lav Vadisi, Şeker Diyarı ve Neon Okyanus gibi 8 yeni dünya geldi.', 'Endless puzzles have 8 new worlds, such as Lava Valley, Candy Land and Neon Ocean.', 'Die endlosen Rätsel haben 8 neue Welten, darunter ein Lavatal, ein Süßigkeitenland und einen Neon-Ozean.', 'Les énigmes sans fin ont 8 nouveaux mondes, dont une vallée de lave, un pays des bonbons et un océan néon.'),
+                     ('Kış etkinliğine iki yeni başarım eklendi.', 'The winter event has two new achievements.', 'Das Winter-Event hat zwei neue Erfolge.', 'L’événement d’hiver a deux nouveaux succès.'),   # only while the event runs (until 15 January)
+                     ('Büyük sayılı bloklar daha kolay okunuyor. Coin ile alınan görünümler artık 1M’e kadar kendi renginde.', 'High-number blocks are easier to read, and designs bought with Coins now keep their own colours up to 1M.', 'Blöcke mit großen Zahlen sind besser lesbar, und gekaufte Designs behalten ihre Farben jetzt bis 1M.', 'Les blocs aux grands nombres sont plus lisibles, et les styles achetés avec des pièces gardent leurs couleurs jusqu’à 1M.'),
+                     ('Oyun tablet ekranını dolduracak şekilde büyüyor.', 'The game grows to fill tablet screens.', 'Auf Tablets füllt das Spiel den ganzen Bildschirm.', 'Le jeu s’agrandit pour remplir l’écran des tablettes.'),   # not tried on a real tablet yet
+                 ]),
+        'faq': ('takvim', ('Kaçırdığım günü oynadım, neden Coin almadım?', 'I played a missed day. Why did I get no Coins?', 'Ich habe einen verpassten Tag nachgeholt. Warum gab es keine Münzen?', 'J’ai joué un jour manqué. Pourquoi n’ai-je pas reçu de pièces ?'), [
+            ('Günlük ödül ve seri yalnızca o günün kendisinde sayılır. Sonradan oynadığın gün takvime işlenir.', 'The daily reward and streak count only on the day itself. A day you play later is marked in the calendar.', 'Tagesbelohnung und Serie zählen nur am Tag selbst. Ein nachgeholter Tag wird im Kalender markiert.', 'La récompense et la série ne comptent que le jour même. Un jour joué plus tard est marqué dans le calendrier.')], None),
+        'page': 'Puzzle section: first 60 levels in 4 worlds, then endless puzzles in 8 more worlds; calendar in the daily section; new pictures (calendar, Lava Valley, Neon Ocean).',
+    },
+}
