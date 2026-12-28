@@ -154,9 +154,32 @@ def mailto(subject):
 
 # ---------- Block Merge Rush ----------
 B = mailto('Block%20Merge%20Rush%20-%20Data%20deletion')
+def swap(four, old, new):
+    """A game's own sentence in place of the shared one."""
+    assert all(o in x for x, o in zip(four, old)), old
+    return tuple(x.replace(o, n) for x, o, n in zip(four, old, new))
+
+
+# What erasing leaves behind, that it is done by hand, and what only Google can remove (checked in the server code, 2026-12-29).
+_ASK = ('Sunucudaki kayıt kendiliğinden silinmez; sen isteyince biz sileriz. ',
+        'The record on our server is not deleted automatically; we delete it when you ask us to. ',
+        'Der Eintrag auf unserem Server wird nicht automatisch gelöscht; wir löschen ihn, wenn du uns darum bittest. ',
+        'La fiche sur notre serveur n’est pas supprimée automatiquement ; nous la supprimons à ta demande. ')
+_KEEP = ('bağı kalmadan durur.', 'without any link to you.', 'ohne Bezug zu dir bestehen.', 'sans lien avec toi.')
+_LEFT = (' Bu kayıtlarda adın ve hesabın olmadan şunlar kalabilir: turnuva ödülünün metnindeki sıra ve elle incelediğimiz bir skorun haftası ile puanı.',
+         ' Without your name or account, these records may still contain the place mentioned in a tournament prize message, and the week and score of a result we reviewed by hand.',
+         ' Ohne deinen Namen und dein Konto können darin noch stehen: die Platzierung im Text eines Turnierpreises sowie Woche und Punktzahl eines Ergebnisses, das wir von Hand geprüft haben.',
+         ' Sans ton nom ni ton compte, ces données peuvent encore contenir le classement cité dans le message d’un prix de tournoi, ainsi que la semaine et les points d’un score que nous avons vérifié à la main.')
+BMR_ERASED = swap(swap(ERASED, ('<p>',) * 4, tuple('<p>' + x for x in _ASK)), _KEEP, tuple(a + b for a, b in zip(_KEEP, _LEFT)))
+BMR_PGS_DEL = tuple(a + b for a, b in zip(PGS_DEL, (
+    ' Google Play Games sıralamasındaki skorunu ve adını sunucumuz silemez; bunları Google hesabından sen yönetirsin.',
+    ' Our server cannot delete your score and name in the Google Play Games leaderboards; you manage them through your Google account.',
+    ' Deinen Punktestand und Namen in den Ranglisten von Google Play Games kann unser Server nicht löschen; du verwaltest sie über dein Google-Konto.',
+    ' Notre serveur ne peut pas supprimer ton score ni ton nom dans les classements Google Play Games ; tu les gères depuis ton compte Google.')))
 BMR = dict(
     file='privacy-policy.html', url='/privacy-policy.html', icon='bmr-icon', page='block-merge-rush',
     name=('Block Merge Rush',) * 4,
+    date=('29 Aralık 2026', 'December 29, 2026', '29. Dezember 2026', '29 décembre 2026'),
     scope=('1.0.4 ve sonraki sürümler', 'Version 1.0.4 and later', 'Ab Version 1.0.4', 'Version 1.0.4 et suivantes'),
     short=ul(('Oynamak için hesap gerekmez, ilerlemen telefonunda durur.', 'No account is needed to play; your progress stays on your phone.', 'Zum Spielen brauchst du kein Konto; dein Fortschritt bleibt auf deinem Handy.', 'Aucun compte n’est nécessaire pour jouer ; ta progression reste sur ton téléphone.'),
              ('Hediye sunucumuz küçük bir oyuncu kaydı tutar, ilerlemeni görmez.', 'Our gift server keeps a small player record and does not see your progress.', 'Unser Geschenkserver führt einen kleinen Spielereintrag und sieht deinen Fortschritt nicht.', 'Notre serveur de cadeaux garde une petite fiche de joueur et ne voit pas ta progression.'),
@@ -206,16 +229,10 @@ BMR = dict(
                     '<b>Handy und Cloud-Spielstand:</b> <b>Einstellungen → Datenschutz → Lokale Daten löschen</b>. Bist du bei Play Games angemeldet, wird auch der Cloud-Spielstand gelöscht. Das lässt sich nicht rückgängig machen.',
                     '<b>Téléphone et sauvegarde en ligne :</b> <b>Paramètres → Confidentialité → Supprimer les données locales</b>. Si tu es connecté à Play Games, la sauvegarde en ligne est aussi supprimée. C’est irréversible.'),
                    ('<b>Android:</b> oyunu kaldırmak ya da uygulama verilerini temizlemek telefondaki kaydı siler, bulut kaydını silmez.', '<b>Android:</b> uninstalling the game or clearing its data removes the save on the phone, not the cloud save.',
-                    '<b>Android:</b> Deinstallieren oder App-Daten löschen entfernt den Spielstand auf dem Handy, nicht den in der Cloud.', '<b>Android :</b> désinstaller le jeu ou effacer ses données supprime la partie du téléphone, pas la sauvegarde en ligne.'), PGS_DEL), ERASED),
+                    '<b>Android:</b> Deinstallieren oder App-Daten löschen entfernt den Spielstand auf dem Handy, nicht den in der Cloud.', '<b>Android :</b> désinstaller le jeu ou effacer ses données supprime la partie du téléphone, pas la sauvegarde en ligne.'), BMR_PGS_DEL), BMR_ERASED),
 )
 
 # ---------- Sızıntı ----------
-def swap(four, old, new):
-    """Sızıntı's own sentence in place of the one it shares with Block Merge Rush."""
-    assert all(o in x for x, o in zip(four, old)), old
-    return tuple(x.replace(o, n) for x, o, n in zip(four, old, new))
-
-
 SZ_SHORT = swap(BMR['short'],
     ('Hediye sunucumuz küçük bir oyuncu kaydı tutar, ilerlemeni görmez.', 'Our gift server keeps a small player record and does not see your progress.', 'Unser Geschenkserver führt einen kleinen Spielereintrag und sieht deinen Fortschritt nicht.', 'Notre serveur de cadeaux garde une petite fiche de joueur et ne voit pas ta progression.'),
     ('Hediye sunucumuz küçük bir oyuncu kaydı ve ilerlemenle ilgili birkaç sayı tutar, oyun kaydını görmez.', 'Our gift server keeps a small player record and a few numbers about your progress; it does not see your save.', 'Unser Geschenkserver führt einen kleinen Spielereintrag und einige Zahlen zu deinem Fortschritt; deinen Spielstand sieht er nicht.', 'Notre serveur de cadeaux garde une petite fiche de joueur et quelques chiffres sur ta progression ; il ne voit pas ta sauvegarde.'))
