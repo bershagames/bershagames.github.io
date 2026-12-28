@@ -5,7 +5,7 @@
 """
 from pathlib import Path
 import html, re, sys
-from content import FAQ, GAMES, H, N, NEWS, TOPICS
+from content import FAQ, GAMES, H, IN_FORM, N, NEWS, TOPICS
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://bershagames.github.io'
@@ -53,12 +53,18 @@ def entry(e, h):
     return f'<article>{t(h, title)}<p class="ver"><b>{v}</b>{t("span", when)}</p><ul>' + ''.join(t('li', i) for i in items) + '</ul></article>'
 
 
+def st(state):
+    if isinstance(state, tuple):
+        return t('p', state, 'class="state"')
+    return f'<p class="state" data-t="{state}">{key("tr", state)}</p>'
+
+
 def news():
     out = f'<section class="nhead">{t("h1", N["title"])}{t("p", N["lead"], "class=\"lead\"")}</section>'
     for k, icon, n, state, page in GAMES:
         new, *old = NEWS[k]
         out += (f'<section class="ngame n-{k}" id="{k}"><div class="nid"><img src="/assets/img/{icon}.webp" alt="" width="88" height="88"><div>{name("h2", n)}'
-                f'<p class="state" data-t="{state}">{key("tr", state)}</p><a href="{page}" data-t="more">{key("tr", "more")}</a></div></div><div class="nlist">{entry(new, "h3")}'
+                f'{st(state)}<a href="{page}" data-t="more">{key("tr", "more")}</a></div></div><div class="nlist">{entry(new, "h3")}'
                 + (f'<details><summary>{t("span", N["older"])}</summary>' + ''.join(entry(e, 'h3') for e in old) + '</details>' if old else '') + '</div></section>')
     return shell('/news/', N['title'], N['desc'], 'gp-news', out)
 
@@ -76,7 +82,7 @@ def support():
     for i, qu, paras, link in FAQ:
         faq += f'<details id="{i}"><summary>{t("span", qu)}</summary><div>' + ''.join(t('p', p) for p in paras) + (t('a', link[1], f'href="{link[0]}"') if link else '') + '</div></details>'
     err = lambda k: t('p', H['e_' + k], f'class="err" id="e-{k}" role="alert" hidden')
-    opts = ''.join((f'<option value="{k}">{n}</option>' if n[0] != '@' else f'<option value="{k}" data-t="{n[1:]}">{key("tr", n[1:])}</option>') for k, _, n, _, _ in GAMES) + t('option', H['other'], 'value="diger"')
+    opts = ''.join((f'<option value="{k}">{n}</option>' if n[0] != '@' else f'<option value="{k}" data-t="{n[1:]}">{key("tr", n[1:])}</option>') for k, _, n, _, _ in GAMES if k in IN_FORM) + t('option', H['other'], 'value="diger"')
     topics = ''.join(t('option', x, f'value="{k}"') for k, x in TOPICS)
     endpoint = re.search(r'data-endpoint="([^"]+)"', (ROOT / 'test/index.html').read_text(encoding='utf-8'))[1]
     form = (f'<form data-help data-endpoint="{endpoint}" novalidate>{t("h2", H["form"])}'

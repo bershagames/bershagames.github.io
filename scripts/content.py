@@ -4,12 +4,14 @@ New version of a game: add an entry at the top of its list in NEWS, then run bui
 DEC = ('Aralık 2026', 'December 2026', 'Dezember 2026', 'Décembre 2026')
 NOV = ('Kasım 2026', 'November 2026', 'November 2026', 'Novembre 2026')
 
-# key, icon, name (key in assets/site.js or plain text), state key, game page
+# key, icon, name (key in assets/site.js or plain text), state (key in assets/site.js or four texts), game page
 GAMES = [
     ('bmr', 'bmr-icon', 'Block Merge Rush', 'live', '/games/block-merge-rush/'),
     ('sizinti', 'sizinti-icon', '@szName', 'closed', '/games/sizinti/'),
     ('transit', 'transit-icon', 'Transit Empire: World', 'closed', '/games/transit-empire-world/'),
+    ('blackline', 'bl-icon', 'BLACKLINE', ('PC, yakında', 'PC, coming soon', 'PC, demnächst', 'PC, bientôt'), '/games/blackline/'),
 ]
+IN_FORM = ('bmr', 'sizinti', 'transit')   # games the mail script (scripts/test-form.gs) knows
 
 NEWS = {
     'bmr': [
@@ -67,11 +69,21 @@ NEWS = {
              ('Kart, ek araç gerekip gerekmediğini söyler; aracı oradan atarsın.', 'The card tells you if a route needs another vehicle, and you can assign it right there.', 'Die Karte zeigt, ob ein weiteres Fahrzeug nötig ist, und du teilst es gleich dort zu.', 'La carte indique s’il faut un véhicule de plus, et tu l’affectes directement.'),
          ]),
     ],
+    'blackline': [
+        ('0.1', DEC,
+         ('Gerçekçi eller, kısa filmler, yeni telefonlar', 'Realistic hands, story films, new phones', 'Echte Hände, Kurzfilme, neue Handys', 'Mains réalistes, courts films, nouveaux téléphones'), [
+             ('Karakterin elleri yenilendi: tavayı, kupayı, telefonu, klavyeyi ve kapı kolunu daha doğal tutuyor.', 'The character’s hands were remade: pans, mugs, phones, the keyboard and door handles are held more naturally.', 'Die Hände der Spielfigur sind neu: Pfanne, Tasse, Handy, Tastatur und Türgriff hält sie jetzt natürlicher.', 'Les mains du personnage ont été refaites : poêle, tasse, téléphone, clavier et poignée de porte sont tenus plus naturellement.'),
+             ('Ana görevlerin arasına hikâyeyi anlatan 14 kısa film geldi.', '14 short films that tell the story now play between the main jobs.', 'Zwischen den Hauptaufträgen erzählen jetzt 14 Kurzfilme die Geschichte.', '14 courts films racontent maintenant l’histoire entre les missions principales.'),
+             ('Fern 5, Tide 9 ve Obelisk X telefonlarının artık kendine özgü bir görünümü var.', 'The Fern 5, Tide 9 and Obelisk X phones now each have their own look.', 'Die Handys Fern 5, Tide 9 und Obelisk X haben jetzt jeweils ihr eigenes Aussehen.', 'Les téléphones Fern 5, Tide 9 et Obelisk X ont maintenant chacun leur propre apparence.'),
+             ('Bilgisayara Kapında ve Notlar uygulamaları eklendi, siparişleri kapını çalan kuryeler getiriyor.', 'The computer has two new apps, Doorstep and Notes, and couriers ring your doorbell with your orders.', 'Neu auf dem Computer: die Apps Doorstep und Notes. Bestellungen bringen Kuriere, die an deiner Tür klingeln.', 'Deux nouvelles applications sur l’ordinateur, Doorstep et Notes, et des coursiers sonnent à ta porte avec tes commandes.'),
+             ('Sistemlere sızarken çözülen dört yeni kilit türü geldi.', 'Four new kinds of locks to solve while breaking into systems.', 'Vier neue Arten von Schlössern beim Eindringen in Systeme.', 'Quatre nouveaux types de verrous à résoudre pour infiltrer les systèmes.'),
+         ]),
+    ],
 }
 
 N = {
     'title': ('Oyunlarımızdaki yenilikler', 'What’s new in our games', 'Neues in unseren Spielen', 'Les nouveautés de nos jeux'),
-    'desc': ('Block Merge Rush, Sızıntı ve Transit Empire: World’ün son sürümlerinde neler değişti? Üç oyunun sürüm notları tek sayfada.', 'What changed in the latest versions of Block Merge Rush, Sizinti and Transit Empire: World? Release notes for all three games on one page.', 'Was ist neu in Block Merge Rush, Sizinti und Transit Empire: World? Die Versionshinweise aller drei Spiele auf einer Seite.', 'Quoi de neuf dans Block Merge Rush, Sizinti et Transit Empire: World ? Les notes de version des trois jeux sur une seule page.'),
+    'desc': ('Block Merge Rush, Sızıntı, Transit Empire: World ve BLACKLINE’da neler değişti? Bütün sürüm notları tek sayfada.', 'What changed in Block Merge Rush, Sizinti, Transit Empire: World and BLACKLINE? All release notes on one page.', 'Was ist neu in Block Merge Rush, Sizinti, Transit Empire: World und BLACKLINE? Alle Versionshinweise auf einer Seite.', 'Quoi de neuf dans Block Merge Rush, Sizinti, Transit Empire: World et BLACKLINE ? Toutes les notes de version sur une seule page.'),
     'lead': ('Son sürümlerde neler değişti? Yeni sürümün Google Play’de sana ulaşması birkaç gün sürebilir.', 'What changed in the latest versions? A new version can take a few days to reach you on Google Play.', 'Was hat sich geändert? Bis eine neue Version bei Google Play bei dir ankommt, können ein paar Tage vergehen.', 'Qu’est-ce qui a changé ? Une nouvelle version peut mettre quelques jours à t’arriver sur Google Play.'),
     'older': ('Önceki sürümler', 'Earlier versions', 'Frühere Versionen', 'Versions précédentes'),
     'home': ('Son yenilikler', 'Latest updates', 'Das ist neu', 'Dernières nouveautés'),
