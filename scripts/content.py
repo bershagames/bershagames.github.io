@@ -152,7 +152,7 @@ WAITING = {
                  ]),
         'faq': ('takvim', ('Kaçırdığım günü oynadım, neden Coin almadım?', 'I played a missed day. Why did I get no Coins?', 'Ich habe einen verpassten Tag nachgeholt. Warum gab es keine Münzen?', 'J’ai joué un jour manqué. Pourquoi n’ai-je pas reçu de pièces ?'), [
             ('Günlük ödül ve seri yalnızca o günün kendisinde sayılır. Sonradan oynadığın gün takvime işlenir.', 'The daily reward and streak count only on the day itself. A day you play later is marked in the calendar.', 'Tagesbelohnung und Serie zählen nur am Tag selbst. Ein nachgeholter Tag wird im Kalender markiert.', 'La récompense et la série ne comptent que le jour même. Un jour joué plus tard est marqué dans le calendrier.')], None),
-        'page': 'Puzzle section: first 60 levels in 4 worlds, then endless puzzles in 8 more worlds; calendar in the daily section; new pictures (calendar, Lava Valley, Neon Ocean).',
+        'page': 'Puzzle section: first 60 levels in 4 worlds, then endless puzzles in 8 more worlds; calendar in the daily section; pictures bmr-takvim, bmr-lav, bmr-neon (640x1385) are in assets/img.',
     },
     'sizinti 2.12.0': {   # goes on the site once 2.12.0 is in the closed test (2.10.0 is there now)
         'news': ('2.12.0', DEC,   # month it reaches the testers
@@ -164,7 +164,7 @@ WAITING = {
                  ]),
         'faq': ('sizinti-yolu', ('Sızıntı Yolu ödülümü toplamadan ay bitti, kayboldu mu?', 'The month ended before I collected my Leak Road reward. Is it lost?', 'Der Monat ist vorbei und ich habe meine Leak-Road-Belohnung nicht abgeholt. Ist sie weg?', 'Le mois est fini et je n’ai pas récupéré ma récompense Leak Road. Est-elle perdue ?'), [
             ('Hayır, açtığın ödüller yeni ayda oyuna girince kendiliğinden verilir.', 'No, rewards you opened are given to you when you play in the new month.', 'Nein, freigeschaltete Belohnungen bekommst du, sobald du im neuen Monat spielst.', 'Non, les récompenses débloquées te sont données dès que tu joues le mois suivant.')], None),
-        'page': 'New section "Sızıntı Yolu / Leak Road" with the picture (TR and EN), next to the weekly heist.',
+        'page': 'New section "Sızıntı Yolu / Leak Road" with the picture sz-yol (1200x675, in assets/img), next to the weekly heist.',
     },
     'transit 0.9.17': {   # goes on the site once 0.9.17 is in the closed test
         'news': ('0.9.17', DEC,   # month it reaches the testers
