@@ -1,0 +1,137 @@
+"""Texts of the news page, the support page and the news block on the home page. Every text: (Turkish, English, German, French).
+New version of a game: add an entry at the top of its list in NEWS, then run build-news.py and build-languages.py."""
+
+DEC = ('Aralık 2026', 'December 2026', 'Dezember 2026', 'Décembre 2026')
+NOV = ('Kasım 2026', 'November 2026', 'November 2026', 'Novembre 2026')
+
+# key, icon, name (key in assets/site.js or plain text), state key, game page
+GAMES = [
+    ('bmr', 'bmr-icon', 'Block Merge Rush', 'live', '/games/block-merge-rush/'),
+    ('sizinti', 'sizinti-icon', '@szName', 'closed', '/games/sizinti/'),
+    ('transit', 'transit-icon', 'Transit Empire: World', 'closed', '/games/transit-empire-world/'),
+]
+
+NEWS = {
+    'bmr': [
+        ('1.0.16', DEC,
+         ('Bulmacada kaldığın yerden devam et', 'Pick up your puzzle where you left off', 'Rätsel dort fortsetzen, wo du warst', 'Reprends ton énigme là où tu t’es arrêté'), [
+             ('Bulmacadaki Devam et düğmesi seni doğrudan bölümüne götürür.', 'The Continue button in Puzzle takes you straight to your level.', 'Die Taste „Weiterspielen“ bringt dich im Rätsel-Modus direkt zu deinem Level.', 'Le bouton Continuer t’amène directement à ton niveau.'),
+             ('Ana menü, mağaza ve profil ekranları sadeleşti.', 'Cleaner main menu, shop and profile screens.', 'Hauptmenü, Shop und Profil sind übersichtlicher.', 'Le menu principal, la boutique et le profil sont plus clairs.'),
+             ('Bütün yazılar Türkçe, İngilizce, Almanca ve Fransızca.', 'Every text is in English, Turkish, German and French.', 'Alle Texte gibt es auf Deutsch, Englisch, Türkisch und Französisch.', 'Tous les textes sont en français, anglais, allemand et turc.'),
+             ('Özel etkinliklerdeki Coin ve XP artışı, kalan süresiyle menüde görünür.', 'Coin and XP boosts during special events are shown in the menu with the time left.', 'Mehr Münzen und XP bei Aktionen: Das Menü zeigt die Restzeit.', 'Les bonus de pièces et d’XP des événements s’affichent dans le menu avec le temps restant.'),
+             ('Ödüller ve güçlendiriciler artık her zaman doğru oyuncuya kaydediliyor.', 'Rewards and power-ups are now always saved to the right player.', 'Belohnungen und Power-ups werden jetzt immer beim richtigen Spieler gespeichert.', 'Les récompenses et les bonus sont maintenant toujours enregistrés pour le bon joueur.'),
+         ]),
+        ('1.0.15', DEC,
+         ('1M bloğu, Fever ve sonsuz bulmaca', 'The 1M block, Fever and endless puzzles', 'Der 1M-Block, Fever und endlose Rätsel', 'Le bloc 1M, Fever et des énigmes sans fin'), [
+             ('Klasik mod 1M bloğuna kadar sürüyor. İki 1M yan yana gelince mega patlama olur.', 'Classic goes all the way to the 1M block. Two of them side by side set off a mega blast.', 'Klassisch geht bis zum 1M-Block. Zwei davon nebeneinander lösen eine Mega-Explosion aus.', 'Le mode Classique va jusqu’au bloc 1M. Deux blocs 1M côte à côte déclenchent une méga explosion.'),
+             ('Birleştirdikçe Fever dolar ve 10 saniye çift puan verir.', 'Merging fills Fever, which gives you 10 seconds of double points.', 'Fusionen füllen Fever: 10 Sekunden doppelte Punkte.', 'Les fusions remplissent Fever, qui double tes points pendant 10 secondes.'),
+             ('Bulmaca artık bitmiyor; kalın buz ve zincir hedefleri geldi.', 'Puzzles are endless now, with thick ice and chain goals.', 'Rätsel hören nicht mehr auf, neu sind dickes Eis und Kettenziele.', 'Les énigmes sont sans fin, avec de la glace épaisse et des chaînes à réussir.'),
+             ('Ayarlar’a hediye kodu ve destek kutusu eklendi.', 'Gift codes and a support box in Settings.', 'Geschenkcodes und Support in den Einstellungen.', 'Codes cadeaux et assistance dans les Paramètres.'),
+         ]),
+    ],
+    'sizinti': [
+        ('2.10.0', DEC,
+         ('Hediye kodu, duyurular ve destek kutusu', 'Gift codes, announcements and a support box', 'Geschenkcodes, Neuigkeiten und Support', 'Codes cadeaux, annonces et assistance'), [
+             ('Hediye kodunu gir, ödülün oyuna gelsin.', 'Enter a gift code and the reward comes to your game.', 'Gib einen Geschenkcode ein und die Belohnung kommt ins Spiel.', 'Saisis un code cadeau et la récompense arrive dans ton jeu.'),
+             ('Yenilikleri ve etkinlikleri oyunun içinden takip et.', 'Follow news and events inside the game.', 'Neuigkeiten und Aktionen direkt im Spiel.', 'Suis les nouveautés et les événements dans le jeu.'),
+             ('Destek kutusundan bize doğrudan yaz.', 'Write to us directly from the support box.', 'Schreib uns direkt über den Support im Spiel.', 'Écris-nous directement depuis l’assistance du jeu.'),
+         ]),
+        ('2.9.0', DEC,
+         ('Google Play Games ile giriş', 'Sign in with Google Play Games', 'Anmeldung mit Google Play Games', 'Connexion avec Google Play Games'), [
+             ('Google Play Games ile gir, başarımları topla, sıralamada yarış.', 'Sign in with Google Play Games, collect achievements and compete on the leaderboards.', 'Melde dich mit Google Play Games an, sammle Erfolge und miss dich in den Bestenlisten.', 'Connecte-toi avec Google Play Games, gagne des succès et grimpe au classement.'),
+             ('Her hesabın kaydı ayrı tutulur.', 'Each account keeps its own save.', 'Jedes Konto hat seinen eigenen Spielstand.', 'Chaque compte garde sa propre sauvegarde.'),
+             ('Hediye geldiğinde bildirim alabilirsin.', 'You can get a notification when a gift arrives.', 'Auf Wunsch meldet sich das Spiel, wenn ein Geschenk da ist.', 'Tu peux recevoir une notification quand un cadeau arrive.'),
+         ]),
+        ('2.7.0', DEC,
+         ('Yeni evine taşın', 'Move to a new home', 'Zieh in ein neues Zuhause', 'Emménage dans un nouveau logement'), [
+             ('Evler arasında taşınabilirsin; her evin kendine özel avantajı var.', 'Move between homes, each with its own advantage.', 'Zieh um: Jedes Zuhause hat einen eigenen Vorteil.', 'Change de logement : chacun a son propre avantage.'),
+             ('Ayarlar ekranı baştan düzenlendi.', 'The Settings screen has a new layout.', 'Die Einstellungen sind neu geordnet.', 'L’écran des paramètres a été réorganisé.'),
+         ]),
+    ],
+    'transit': [
+        ('0.9.16', DEC,
+         ('Şirketini buluta yedekle', 'Back up your company to the cloud', 'Sichere deine Firma in der Cloud', 'Sauvegarde ton entreprise dans le cloud'), [
+             ('Ayarlar → Hesap bölümünden Google Play Games ile giriş yapabilirsin.', 'Sign in with Google Play Games under Settings → Account.', 'Melde dich unter Settings → Account mit Google Play Games an.', 'Connecte-toi avec Google Play Games dans Settings → Account.'),
+             ('Şirketini Google hesabına yedekle, istediğinde geri yükle.', 'Back up your company to your Google account and restore it any time.', 'Sichere deine Firma in deinem Google-Konto und stelle sie jederzeit wieder her.', 'Sauvegarde ton entreprise sur ton compte Google et restaure-la quand tu veux.'),
+             ('İkisi de isteğe bağlı, oyun hesapsız da oynanır.', 'Both are optional. You can play without an account.', 'Beides ist freiwillig, das Spiel läuft auch ohne Konto.', 'Les deux sont facultatifs : le jeu fonctionne aussi sans compte.'),
+         ]),
+        ('0.9.14', DEC,
+         ('Daha akıcı oyun', 'A smoother game', 'Läuft flüssiger', 'Un jeu plus fluide'), [
+             ('Başka uygulamadan dönünce yaşanan donma giderildi.', 'Fixed the freeze after coming back from another app.', 'Kein Einfrieren mehr, wenn du aus einer anderen App zurückkommst.', 'Le jeu ne se fige plus quand tu reviens d’une autre application.'),
+             ('Ayarlar’dan 30, 60 ya da 90 kare hızını seçebilirsin.', 'Choose 30, 60 or 90 frames per second in Settings.', 'Wähle in den Einstellungen 30, 60 oder 90 Bilder pro Sekunde.', 'Choisis 30, 60 ou 90 images par seconde dans les paramètres.'),
+             ('Büyük şirketlerde listeler ve kayıt hızlandı.', 'Lists and saving are faster in large companies.', 'Listen und Speichern sind bei großen Firmen schneller.', 'Les listes et la sauvegarde sont plus rapides dans les grandes entreprises.'),
+         ]),
+        ('0.9.12', NOV,
+         ('Hat Karnesi', 'Route report card', 'Zeugnis für jede Linie', 'Le bulletin de chaque ligne'), [
+             ('Her hattın son 7 gününü tek kartta gör: sefer, doluluk ve kâr.', 'See the last 7 days of every route on one card: trips, load and profit.', 'Sieh die letzten 7 Tage jeder Linie auf einer Karte: Fahrten, Auslastung und Gewinn.', 'Vois les 7 derniers jours de chaque ligne sur une seule carte : trajets, remplissage et bénéfice.'),
+             ('Kart, ek araç gerekip gerekmediğini söyler; aracı oradan atarsın.', 'The card tells you if a route needs another vehicle, and you can assign it right there.', 'Die Karte zeigt, ob ein weiteres Fahrzeug nötig ist, und du teilst es gleich dort zu.', 'La carte indique s’il faut un véhicule de plus, et tu l’affectes directement.'),
+         ]),
+    ],
+}
+
+N = {
+    'title': ('Oyunlarımızdaki yenilikler', 'What’s new in our games', 'Neues in unseren Spielen', 'Les nouveautés de nos jeux'),
+    'desc': ('Block Merge Rush, Sızıntı ve Transit Empire: World’ün son sürümlerinde neler değişti? Üç oyunun sürüm notları tek sayfada.', 'What changed in the latest versions of Block Merge Rush, Sizinti and Transit Empire: World? Release notes for all three games on one page.', 'Was ist neu in Block Merge Rush, Sizinti und Transit Empire: World? Die Versionshinweise aller drei Spiele auf einer Seite.', 'Quoi de neuf dans Block Merge Rush, Sizinti et Transit Empire: World ? Les notes de version des trois jeux sur une seule page.'),
+    'lead': ('Son sürümlerde neler değişti? Yeni sürümün Google Play’de sana ulaşması birkaç gün sürebilir.', 'What changed in the latest versions? A new version can take a few days to reach you on Google Play.', 'Was hat sich geändert? Bis eine neue Version bei Google Play bei dir ankommt, können ein paar Tage vergehen.', 'Qu’est-ce qui a changé ? Une nouvelle version peut mettre quelques jours à t’arriver sur Google Play.'),
+    'older': ('Önceki sürümler', 'Earlier versions', 'Frühere Versionen', 'Versions précédentes'),
+    'home': ('Son yenilikler', 'Latest updates', 'Das ist neu', 'Dernières nouveautés'),
+    'all': ('Bütün yenilikleri gör', 'See all updates', 'Alle Neuigkeiten', 'Voir toutes les nouveautés'),
+}
+
+H = {
+    'title': ('Nasıl yardımcı olabiliriz?', 'How can we help?', 'Wie können wir helfen?', 'Comment pouvons-nous t’aider ?'),
+    'desc': ('Kaydın kaybolduysa, satın aldığın ürün gelmediyse ya da bir hata gördüysen cevabı burada. Bulamazsan bize yaz.', 'Lost your progress, missing a purchase or found a bug? Find the answer here, or write to us.', 'Spielstand weg, Kauf nicht angekommen oder Fehler entdeckt? Hier findest du Antworten, oder du schreibst uns.', 'Progression perdue, achat manquant ou bug ? Trouve la réponse ici ou écris-nous.'),
+    'lead': ('Önce sık gelen sorulara bak. Cevabın yoksa formu doldur, sana e-postayla yazalım.', 'Check the common questions first. If your answer is not there, fill in the form and we will reply by email.', 'Schau zuerst in die häufigen Fragen. Fehlt deine Antwort, fülle das Formular aus und wir antworten per E-Mail.', 'Regarde d’abord les questions fréquentes. Si ta réponse n’y est pas, remplis le formulaire et nous te répondrons par e-mail.'),
+    'faq': ('Sık sorulan sorular', 'Common questions', 'Häufige Fragen', 'Questions fréquentes'),
+    'form': ('Bize yaz', 'Write to us', 'Schreib uns', 'Écris-nous'),
+    'game': ('Hangi oyun?', 'Which game?', 'Welches Spiel?', 'Quel jeu ?'),
+    'topic': ('Konu', 'Topic', 'Thema', 'Sujet'),
+    'choose': ('Seç', 'Choose', 'Auswählen', 'Choisir'),
+    'other': ('Başka bir konu', 'Something else', 'Etwas anderes', 'Autre chose'),
+    'mail': ('E-posta adresin', 'Your email address', 'Deine E-Mail-Adresse', 'Ton adresse e-mail'),
+    'text': ('Ne oldu?', 'What happened?', 'Was ist passiert?', 'Que s’est-il passé ?'),
+    'texthint': ('Telefonunun modelini ve oyunun sürümünü de yazarsan daha hızlı çözeriz. Şifre ya da kart bilgisi yazma.', 'Add your phone model and the game version and we can fix it faster. Never send passwords or card details.', 'Mit Handymodell und Spielversion können wir schneller helfen. Schick nie Passwörter oder Kartendaten.', 'Indique le modèle de ton téléphone et la version du jeu, nous irons plus vite. N’envoie jamais de mot de passe ni de données de carte.'),
+    'use': ('Mesajın bize Google üzerinden e-posta olarak gelir, sadece sana cevap vermek için kullanırız.', 'Your message reaches us by email through Google and is used only to answer you.', 'Deine Nachricht erreicht uns per E-Mail über Google und dient nur dazu, dir zu antworten.', 'Ton message nous arrive par e-mail via Google et ne sert qu’à te répondre.'),
+    'send': ('Mesajı gönder', 'Send message', 'Nachricht senden', 'Envoyer le message'),
+    'wait': ('Gönderiliyor…', 'Sending…', 'Wird gesendet…', 'Envoi…'),
+    'ok': ('Mesajın bize ulaştı', 'We have your message', 'Deine Nachricht ist da', 'Ton message est arrivé'),
+    'oktext': ('Cevabı yazdığın e-posta adresine göndereceğiz. Gelmezse spam klasörüne de bak.', 'We will reply to the email address you gave. If nothing arrives, check your spam folder too.', 'Wir antworten an deine E-Mail-Adresse. Falls nichts ankommt, schau auch im Spam-Ordner nach.', 'Nous répondrons à l’adresse que tu as donnée. Si rien n’arrive, regarde aussi dans tes spams.'),
+    'fail': ('Mesaj şu an gönderilemedi. Bu metni kopyalayıp bershagames@gmail.com adresine gönder.', 'The message could not be sent right now. Copy this text and send it to bershagames@gmail.com.', 'Die Nachricht konnte gerade nicht gesendet werden. Kopiere diesen Text und sende ihn an bershagames@gmail.com.', 'Le message n’a pas pu être envoyé. Copie ce texte et envoie-le à bershagames@gmail.com.'),
+    'copy': ('Metni kopyala', 'Copy the text', 'Text kopieren', 'Copier le texte'),
+    'copied': ('Kopyalandı', 'Copied', 'Kopiert', 'Copié'),
+    'e_oyun': ('Bir oyun seç.', 'Choose a game.', 'Wähle ein Spiel.', 'Choisis un jeu.'),
+    'e_konu': ('Bir konu seç.', 'Choose a topic.', 'Wähle ein Thema.', 'Choisis un sujet.'),
+    'e_mail': ('Geçerli bir e-posta adresi yaz.', 'Enter a valid email address.', 'Gib eine gültige E-Mail-Adresse ein.', 'Saisis une adresse e-mail valide.'),
+    'e_mesaj': ('Ne olduğunu birkaç kelimeyle anlat.', 'Tell us in a few words what happened.', 'Beschreibe kurz, was passiert ist.', 'Explique en quelques mots ce qui s’est passé.'),
+}
+
+TOPICS = [
+    ('hata', ('Hata ya da donma', 'Bug or freeze', 'Fehler oder Absturz', 'Bug ou blocage')),
+    ('kayit', ('Kaybolan kayıt ya da hesap', 'Lost progress or account', 'Spielstand oder Konto', 'Progression ou compte')),
+    ('satin-alma', ('Satın alma', 'Purchase', 'Kauf', 'Achat')),
+    ('oneri', ('Öneri', 'Idea', 'Vorschlag', 'Suggestion')),
+    ('diger', ('Diğer', 'Other', 'Sonstiges', 'Autre')),
+]
+
+# id, question, paragraphs, optional link (address, text)
+FAQ = [
+    ('kayit', ('Kaydım kayboldu, geri gelir mi?', 'My progress is gone. Can I get it back?', 'Mein Spielstand ist weg. Bekomme ich ihn zurück?', 'Ma progression a disparu. Puis-je la récupérer ?'), [
+        ('Bulut kaydın açıktıysa evet. Oyunun Ayarlar bölümünden aynı Google Play Games hesabıyla giriş yap ve buluttaki kaydını seç.', 'Yes, if cloud save was on. Sign in with the same Google Play Games account in the game’s settings and choose your cloud save.', 'Ja, wenn der Cloud-Spielstand an war. Melde dich in den Einstellungen des Spiels mit demselben Google-Play-Games-Konto an und wähle den Stand aus der Cloud.', 'Oui, si la sauvegarde cloud était activée. Connecte-toi avec le même compte Google Play Games dans les paramètres du jeu et choisis ta sauvegarde cloud.'),
+        ('Giriş yapmadan oynadıysan kayıt yalnızca telefonundadır. Oyunu silince o da silinir, biz geri getiremeyiz.', 'If you played without signing in, the save is only on your phone. It goes when you uninstall the game, and we cannot bring it back.', 'Ohne Anmeldung liegt der Spielstand nur auf deinem Handy. Er verschwindet mit der Deinstallation und wir können ihn nicht zurückholen.', 'Si tu as joué sans te connecter, la sauvegarde est seulement sur ton téléphone. Elle disparaît avec le jeu et nous ne pouvons pas la restaurer.')], None),
+    ('satin-alma', ('Satın aldım ama gelmedi', 'I bought something and it did not arrive', 'Mein Kauf ist nicht angekommen', 'Mon achat n’est pas arrivé'), [
+        ('İnternetin açıkken oyunu tamamen kapatıp yeniden aç. Sızıntı’da Mağaza’daki “Satın almaları geri yükle” düğmesine de bas.', 'With the internet on, close the game completely and open it again. In Sizinti, also press “Restore purchases” in the shop.', 'Schließe das Spiel bei bestehender Internetverbindung ganz und öffne es neu. In Sizinti tippe im Shop auch auf „Restore purchases“.', 'Avec Internet activé, ferme complètement le jeu et rouvre-le. Dans Sizinti, appuie aussi sur « Restore purchases » dans la boutique.'),
+        ('Yine gelmezse Google Play’den gelen makbuzdaki sipariş numarasını (GPA ile başlar) bize yaz.', 'Still missing? Send us the order number from your Google Play receipt. It starts with GPA.', 'Fehlt er immer noch? Schick uns die Bestellnummer aus dem Google-Play-Beleg. Sie beginnt mit GPA.', 'Toujours rien ? Envoie-nous le numéro de commande de ton reçu Google Play. Il commence par GPA.')], None),
+    ('reklam', ('Ödüllü reklam açılmıyor', 'Reward ads do not open', 'Belohnte Werbung öffnet sich nicht', 'Les pubs avec récompense ne s’ouvrent pas'), [
+        ('Her an gösterilecek reklam olmayabilir. İnternetini kontrol et, biraz sonra yeniden dene. Reklam engelleyici ya da VPN kullanıyorsan kapatıp bak.', 'There is not always an ad to show. Check your connection and try again a little later. If you use an ad blocker or VPN, try without it.', 'Es ist nicht immer Werbung verfügbar. Prüfe deine Verbindung und versuche es später noch einmal. Mit Werbeblocker oder VPN: probier es ohne.', 'Il n’y a pas toujours de pub disponible. Vérifie ta connexion et réessaie un peu plus tard. Si tu utilises un bloqueur ou un VPN, essaie sans.'),
+        ('Ödül, reklamı sonuna kadar izleyince verilir.', 'You get the reward after watching the ad to the end.', 'Die Belohnung gibt es, wenn du die Werbung bis zum Ende ansiehst.', 'La récompense arrive quand tu regardes la pub jusqu’au bout.')], None),
+    ('giris', ('Google Play Games girişi çalışmıyor', 'Google Play Games sign-in does not work', 'Die Anmeldung bei Google Play Games klappt nicht', 'La connexion à Google Play Games ne marche pas'), [
+        ('Google Play Games uygulamasını güncelle, içinde profilinin açık olduğunu gör ve oyunu yeniden başlat. Hata mesajı çıkıyorsa aynısını bize yaz.', 'Update the Google Play Games app, make sure your profile is set up there and restart the game. If you see an error message, send us its exact text.', 'Aktualisiere die App Google Play Games, prüfe dort dein Profil und starte das Spiel neu. Erscheint eine Fehlermeldung, schick uns den genauen Text.', 'Mets à jour l’application Google Play Games, vérifie que ton profil y est créé et relance le jeu. Si un message d’erreur s’affiche, envoie-nous son texte exact.')], None),
+    ('test', ('Teste katıldım ama oyunu bulamıyorum', 'I joined the test but cannot find the game', 'Ich bin im Test, finde das Spiel aber nicht', 'J’ai rejoint le test mais je ne trouve pas le jeu'), [
+        ('Google Play’de, bize yazdığın hesapla giriş yaptığından emin ol. Gönderdiğimiz linki aç, testi kabul et ve oyunu oradan indir.', 'Make sure you are signed in to Google Play with the account you gave us. Open the link we sent, accept the test and install the game from there.', 'Melde dich bei Google Play mit dem Konto an, das du uns genannt hast. Öffne unseren Link, nimm die Testeinladung an und installiere das Spiel von dort.', 'Vérifie que tu es connecté à Google Play avec le compte que tu nous as donné. Ouvre le lien reçu, accepte le test et installe le jeu depuis cette page.')],
+     ('/test/', ('Teste katılma formu', 'Test sign-up form', 'Zum Testformular', 'Formulaire du test'))),
+    ('iphone', ('iPhone’da oynayabilir miyim?', 'Can I play on iPhone?', 'Kann ich auf dem iPhone spielen?', 'Puis-je jouer sur iPhone ?'), [
+        ('Şimdilik hayır. Oyunlarımız Android telefon ve tabletlerde çalışıyor.', 'Not at the moment. Our games run on Android phones and tablets.', 'Im Moment nicht. Unsere Spiele laufen auf Android-Handys und -Tablets.', 'Pas pour le moment. Nos jeux fonctionnent sur les téléphones et tablettes Android.')], None),
+    ('silme', ('Verilerimi nasıl silerim?', 'How do I delete my data?', 'Wie lösche ich meine Daten?', 'Comment supprimer mes données ?'), [
+        ('Her oyunun içinde silme seçeneği var. Adımları tek sayfada topladık.', 'Every game has a delete option inside. All the steps are on one page.', 'Jedes Spiel hat eine Löschfunktion. Alle Schritte stehen auf einer Seite.', 'Chaque jeu a une option de suppression. Toutes les étapes sont sur une seule page.')],
+     ('/data-deletion.html', ('Veri silme adımları', 'Data deletion steps', 'Schritte zum Löschen', 'Étapes de suppression'))),
+]

@@ -76,6 +76,8 @@ for html in sorted(ROOT.rglob('*.html')):
     for attrs in doc.images:
         if not attrs.get('alt') and 'alt' not in attrs:
             errors.append(f'{html.relative_to(ROOT)}: image missing alt attribute')
+if subprocess.run([sys.executable, str(ROOT / 'scripts/build-news.py'), '--check']).returncode:
+    errors.append('News or support page is out of date: run python scripts/build-news.py')
 if subprocess.run([sys.executable, str(ROOT / 'scripts/build-languages.py'), '--check']).returncode:
     errors.append('Language pages are out of date: run python scripts/build-languages.py')
 if subprocess.run([sys.executable, str(ROOT / 'scripts/build-policies.py'), '--check']).returncode:

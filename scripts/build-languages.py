@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the English, German and French home and game pages from the Turkish ones.
 
-Source: index.html, games/*/index.html and test/index.html (Turkish text, translations in data-en / data-de / data-fr) and the texts in
+Source: index.html and games, news, support and test pages (Turkish text, translations in data-en / data-de / data-fr) and the texts in
 assets/site.js. Output: /en/, /de/, /fr/ with the same paths, plus sitemap.xml. Never edit the output by hand.
   python scripts/build-languages.py          write the pages
   python scripts/build-languages.py --check  exit 1 if a page is out of date
@@ -12,7 +12,7 @@ import html, json, re, sys
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://bershagames.github.io'
 LANGS = ('en', 'de', 'fr')
-PAGES = ['index.html'] + sorted(str(p.relative_to(ROOT)) for p in ROOT.glob('games/*/index.html')) + ['test/index.html']
+PAGES = ['index.html'] + sorted(str(p.relative_to(ROOT)) for p in ROOT.glob('games/*/index.html')) + ['news/index.html', 'support/index.html', 'test/index.html']
 DOCS = ['/privacy-policy.html', '/data-deletion.html', '/sizinti/', '/legal/', '/legal/transit-empire-world/']
 LABELS = {'Menü': {'en': 'Menu', 'de': 'Menü', 'fr': 'Menu'}, 'Alt menü': {'en': 'Footer menu', 'de': 'Fußmenü', 'fr': 'Menu du bas'}}
 
@@ -86,7 +86,7 @@ def page(src, path, l):
     # links between the home and game pages stay in the language; the language menu keeps its own
     menu = re.search(r'<nav class="langs".*?</nav>', s, re.S)[0]
     s = s.replace(menu, '\0')
-    s = re.sub(r'href="/(#[\w-]*|games/[^"]*|test/[^"]*)?"', lambda m: f'href="/{l}/{m[1] or ""}"', s)
+    s = re.sub(r'href="/(#[\w-]*|games/[^"]*|(?:news|support|test)/[^"]*)?"', lambda m: f'href="/{l}/{m[1] or ""}"', s)
     s = re.sub(r'(store/apps/details\?id=[\w.]+)"( data-play)?', rf'\1&amp;hl={l}"\2', s) if 'data-play' in s else s
     for tr, d in LABELS.items():
         s = s.replace(f'aria-label="{tr}"', f'aria-label="{d[l]}"')
