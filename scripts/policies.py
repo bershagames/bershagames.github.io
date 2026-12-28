@@ -262,7 +262,7 @@ OSM = '<a href="https://osmfoundation.org/wiki/Privacy_Policy">{}</a>'
 TRANSIT = dict(
     file='legal/transit-empire-world/index.html', url='/legal/transit-empire-world/', icon='transit-icon', page='transit-empire-world',
     name=('Transit Empire: World',) * 4,
-    scope=('Kapalı test, sürüm 0.9.15 ve öncesi', 'Closed test, version 0.9.15 and earlier', 'Geschlossener Test, Version 0.9.15 und früher', 'Test fermé, version 0.9.15 et antérieures'),
+    scope=('Kapalı test, sürüm 0.9.16 ve öncesi', 'Closed test, version 0.9.16 and earlier', 'Geschlossener Test, Version 0.9.16 und früher', 'Test fermé, version 0.9.16 et antérieures'),
     short=ul(('Oynamak için hesap gerekmez, şirketin telefonunda durur.', 'No account is needed to play; your company stays on your phone.', 'Zum Spielen brauchst du kein Konto; dein Unternehmen bleibt auf deinem Handy.', 'Aucun compte n’est nécessaire pour jouer ; ton entreprise reste sur ton téléphone.'),
              ('Sunucumuz yalnızca satın almaları doğrulamak içindir.', 'Our server is only there to verify purchases.', 'Unser Server dient nur der Prüfung von Käufen.', 'Notre serveur sert uniquement à vérifier les achats.'),
              ('Yalnızca kendi isteğinle izlediğin ödüllü reklam var; Google AdMob gösterir.', 'There are only rewarded ads you choose to watch, shown by Google AdMob.', 'Es gibt nur Werbung mit Belohnung, die du selbst startest; sie kommt von Google AdMob.', 'Il n’y a que des publicités avec récompense que tu choisis de regarder, diffusées par Google AdMob.'),
