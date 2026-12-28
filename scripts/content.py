@@ -164,4 +164,16 @@ WAITING = {
             ('Günlük ödül ve seri yalnızca o günün kendisinde sayılır. Sonradan oynadığın gün takvime işlenir.', 'The daily reward and streak count only on the day itself. A day you play later is marked in the calendar.', 'Tagesbelohnung und Serie zählen nur am Tag selbst. Ein nachgeholter Tag wird im Kalender markiert.', 'La récompense et la série ne comptent que le jour même. Un jour joué plus tard est marqué dans le calendrier.')], None),
         'page': 'Puzzle section: first 60 levels in 4 worlds, then endless puzzles in 8 more worlds; calendar in the daily section; new pictures (calendar, Lava Valley, Neon Ocean).',
     },
+    'sizinti 2.12.0': {   # goes on the site once 2.12.0 is in the closed test (2.10.0 is there now)
+        'news': ('2.12.0', DEC,   # month it reaches the testers
+                 ('Her ay yeni ödüller: Sızıntı Yolu', 'New rewards every month: Leak Road', 'Jeden Monat neue Belohnungen: Leak Road', 'De nouvelles récompenses chaque mois : Leak Road'), [
+                     ('Sızıntı Yolu geldi: her ay 20 adımlık yeni bir ödül yolu.', 'Leak Road is here: a new 20-step reward road every month.', 'Leak Road ist da: jeden Monat ein neuer Belohnungspfad mit 20 Stufen.', 'Leak Road est là : chaque mois, un nouveau parcours de 20 étapes.'),
+                     ('Sızma, günlük görev ve büyük soygun puan kazandırır, her 100 puan bir ödül açar.', 'Hacks, daily tasks and big heists earn points, and every 100 points opens a reward.', 'Hacks, Tagesaufgaben und große Coups bringen Punkte, alle 100 Punkte gibt es eine Belohnung.', 'Les piratages, tâches du jour et grands coups rapportent des points : une récompense tous les 100 points.'),
+                     ('Toplamayı unuttuğun ödüller, ay bittikten sonra oyuna girince kendiliğinden verilir.', 'Rewards you forgot to collect are given to you when you play after the month ends.', 'Vergessene Belohnungen bekommst du automatisch, wenn du nach Monatsende spielst.', 'Les récompenses oubliées te sont données quand tu joues après la fin du mois.'),
+                     ('Play Games girişi başarısız olunca düğme artık takılı kalmıyor.', 'The Play Games button no longer gets stuck when sign-in fails.', 'Der Play-Games-Knopf hängt nicht mehr, wenn die Anmeldung fehlschlägt.', 'Le bouton Play Games ne se bloque plus quand la connexion échoue.'),
+                 ]),
+        'faq': ('sizinti-yolu', ('Sızıntı Yolu ödülümü toplamadan ay bitti, kayboldu mu?', 'The month ended before I collected my Leak Road reward. Is it lost?', 'Der Monat ist vorbei und ich habe meine Leak-Road-Belohnung nicht abgeholt. Ist sie weg?', 'Le mois est fini et je n’ai pas récupéré ma récompense Leak Road. Est-elle perdue ?'), [
+            ('Hayır, açtığın ödüller yeni ayda oyuna girince kendiliğinden verilir.', 'No, rewards you opened are given to you when you play in the new month.', 'Nein, freigeschaltete Belohnungen bekommst du, sobald du im neuen Monat spielst.', 'Non, les récompenses débloquées te sont données dès que tu joues le mois suivant.')], None),
+        'page': 'New section "Sızıntı Yolu / Leak Road" with the picture (TR and EN), next to the weekly heist.',
+    },
 }
