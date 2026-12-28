@@ -22,9 +22,9 @@ NEWS = {
              ('Ödüller ve güçlendiriciler artık her zaman doğru oyuncuya kaydediliyor.', 'Rewards and power-ups are now always saved to the right player.', 'Belohnungen und Power-ups werden jetzt immer beim richtigen Spieler gespeichert.', 'Les récompenses et les bonus sont maintenant toujours enregistrés pour le bon joueur.'),
          ]),
         ('1.0.15', DEC,
-         ('1M bloğu, Fever ve sonsuz bulmaca', 'The 1M block, Fever and endless puzzles', 'Der 1M-Block, Fever und endlose Rätsel', 'Le bloc 1M, Fever et des énigmes sans fin'), [
+         ('1M bloğu, Ateş Modu ve sonsuz bulmaca', 'The 1M block, Fever and endless puzzles', 'Der 1M-Block, Feuermodus und endlose Rätsel', 'Le bloc 1M, le mode Feu et des énigmes sans fin'), [
              ('Klasik mod 1M bloğuna kadar sürüyor. İki 1M yan yana gelince mega patlama olur.', 'Classic goes all the way to the 1M block. Two of them side by side set off a mega blast.', 'Klassisch geht bis zum 1M-Block. Zwei davon nebeneinander lösen eine Mega-Explosion aus.', 'Le mode Classique va jusqu’au bloc 1M. Deux blocs 1M côte à côte déclenchent une méga explosion.'),
-             ('Birleştirdikçe Fever dolar ve 10 saniye çift puan verir.', 'Merging fills Fever, which gives you 10 seconds of double points.', 'Fusionen füllen Fever: 10 Sekunden doppelte Punkte.', 'Les fusions remplissent Fever, qui double tes points pendant 10 secondes.'),
+             ('Birleştirdikçe Ateş Modu dolar ve 10 saniye çift puan verir.', 'Merging fills Fever, which gives you 10 seconds of double points.', 'Fusionen füllen den Feuermodus: 10 Sekunden doppelte Punkte.', 'Les fusions remplissent le mode Feu, qui double tes points pendant 10 secondes.'),
              ('Bulmaca artık bitmiyor; kalın buz ve zincir hedefleri geldi.', 'Puzzles are endless now, with thick ice and chain goals.', 'Rätsel hören nicht mehr auf, neu sind dickes Eis und Kettenziele.', 'Les énigmes sont sans fin, avec de la glace épaisse et des chaînes à réussir.'),
              ('Ayarlar’a hediye kodu ve destek kutusu eklendi.', 'Gift codes and a support box in Settings.', 'Geschenkcodes und Support in den Einstellungen.', 'Codes cadeaux et assistance dans les Paramètres.'),
          ]),

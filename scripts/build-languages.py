@@ -53,7 +53,8 @@ def page(src, path, l):
     def media(m):
         tag = m[0]
         if attr(tag, 'data-img'):
-            tag = put(tag, 'src', f'/assets/img/{attr(tag, "data-img")}-en.webp')
+            img = attr(tag, 'data-img')
+            tag = put(tag, 'src', f'/assets/img/{img}-{l if (ROOT / f"assets/img/{img}-{l}.webp").is_file() else "en"}.webp')
         if attr(tag, 'data-alt'):
             tag = put(tag, 'alt', T[l][attr(tag, 'data-alt')])
         if attr(tag, 'data-vid'):
