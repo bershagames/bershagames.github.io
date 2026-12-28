@@ -52,10 +52,10 @@ def shell(title, desc, url, main):
     langs = ''.join(f'<button type="button" data-set="{l}" lang="{l}" aria-pressed="{"true" if l == "tr" else "false"}">{l.upper()}</button>' for l in L)
     return f'''<!doctype html>
 <!-- built by scripts/build-policies.py from scripts/policies.py: do not edit -->
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c0628"><title>{title} | BERSHA GAMES</title><meta name="description" content="{desc}"><link rel="canonical" href="{SITE}{url}"><link rel="stylesheet" href="/assets/site.css?v=12"><script src="/assets/site.js?v=12" defer></script><link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"></head>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c0628"><title>{title} | BERSHA GAMES</title><meta name="description" content="{desc}"><link rel="canonical" href="{SITE}{url}"><link rel="stylesheet" href="/assets/site.css?v=13"><script src="/assets/site.js?v=13" defer></script><link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"></head>
 <body><a class="skip" href="#content" data-t="skip">İçeriğe geç</a><header class="top"><a class="brand" href="/" aria-label="BERSHA GAMES"><img src="/assets/img/logo.svg" alt="" width="38" height="39"><div>BERSHA<span>GAMES</span></div></a><div class="langs" role="group" aria-label="Dil / Language">{langs}</div></header>
 <main id="content" class="doc">{main}</main>
-<footer class="foot"><p>© 2026 BERSHA GAMES</p><nav aria-label="Alt menü"><a href="/support/" data-own="/support/" data-t="help">Destek</a><a href="/legal/" data-t="privacy">Gizlilik politikası</a><a href="/data-deletion.html" data-t="del">Veri silme</a><a href="mailto:bershagames@gmail.com">bershagames@gmail.com</a></nav></footer></body></html>
+<footer class="foot"><p>© 2026 BERSHA GAMES. <span data-t="rights">Tüm hakları saklıdır.</span></p><nav aria-label="Alt menü"><a href="/support/" data-own="/support/" data-t="help">Destek</a><a href="/legal/" data-t="privacy">Gizlilik politikası</a><a href="/data-deletion.html" data-t="del">Veri silme</a><a href="mailto:bershagames@gmail.com">bershagames@gmail.com</a></nav></footer></body></html>
 '''
 
 
