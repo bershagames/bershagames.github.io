@@ -387,6 +387,37 @@ if BMR_BIRTHDAY:
         (' Geri alınamaz.</li>', ' This cannot be undone.</li>', ' Das lässt sich nicht rückgängig machen.</li>', ' C’est irréversible.</li>'),
         (' Girdiysen doğum günün de telefondan silinir. Geri alınamaz.</li>', ' Your birthday, if you entered it, is also deleted from the phone. This cannot be undone.</li>', ' Dein Geburtstag wird, falls du ihn eingegeben hast, ebenfalls vom Handy gelöscht. Das lässt sich nicht rückgängig machen.</li>', ' Ton anniversaire, si tu l’as indiqué, est aussi supprimé du téléphone. C’est irréversible.</li>'))
 
+# ---------- Sızıntı 2.14.0: no ads, new Supporter pack, golden ticket ----------
+# OFF until the owner says 2.14.0 is about to be uploaded: the policy goes online BEFORE the bundle. Then: True, set the day in 'date',
+# run build-policies.py, publish. The golden ticket is named only here, nowhere else on the site, until the owner says it is on sale.
+SZ_214 = False
+if SZ_214:
+    SIZINTI.update(
+        scope=tuple(x.replace('2.13.0', '2.14.0') for x in SIZINTI['scope']),
+        date=DATE,
+        short=swap(SIZINTI['short'],
+            ('Reklamları Google AdMob gösterir.', 'Ads are shown by Google AdMob.', 'Werbung zeigt Google AdMob.', 'Les publicités sont diffusées par Google AdMob.'),
+            ('2.14.0 sürümünden itibaren oyunda reklam yoktur.', 'From version 2.14.0 the game has no ads.', 'Ab Version 2.14.0 gibt es im Spiel keine Werbung.', 'À partir de la version 2.14.0, le jeu n’a pas de publicité.')),
+        pgs=join(SIZINTI['pgs'], p('Google Play Games ayrıca kendi analiz ve tanılama verilerini toplar.', 'Google Play Games also collects its own analytics and diagnostics.', 'Google Play Games erfasst außerdem eigene Analyse- und Diagnosedaten.', 'Google Play Games collecte aussi ses propres données d’analyse et de diagnostic.')),
+        server=swap(SIZINTI['server'],
+            ('(seviye, kredi, sızma sayısı gibi sayılar)', '(numbers such as level, credits and hacks)', '(Zahlen wie Level, Credits und Hacks)', '(des chiffres comme le niveau, les crédits et les piratages)'),
+            ('(seviye, kredi, itibar, sızma, yıldız, bölge, koleksiyon, Sızıntı Yolu adımı ve Yeni Oyun+ sayıları)', '(numbers for level, credits, reputation, hacks, stars, districts, collection, Leak Road step and New Game+)', '(Zahlen zu Level, Credits, Ruf, Hacks, Sternen, Gebieten, Sammlung, Leak-Road-Stufe und New Game+)', '(des chiffres sur le niveau, les crédits, la réputation, les piratages, les étoiles, les zones, la collection, l’étape Leak Road et New Game+)')),
+        ads=join(p('<b>2.14.0 sürümünden itibaren oyunda reklam yoktur ve reklam kimliği kullanılmaz.</b> Aşağıdakiler yalnızca 2.13.0 ve önceki sürümler içindir:',
+                   '<b>From version 2.14.0 the game has no ads and does not use the advertising ID.</b> The following applies only to version 2.13.0 and earlier:',
+                   '<b>Ab Version 2.14.0 gibt es im Spiel keine Werbung, und die Werbe-ID wird nicht genutzt.</b> Das Folgende gilt nur für Version 2.13.0 und früher:',
+                   '<b>À partir de la version 2.14.0, le jeu n’a pas de publicité et n’utilise pas l’identifiant publicitaire.</b> Ce qui suit ne concerne que la version 2.13.0 et les précédentes :'), SIZINTI['ads']),
+        buy=join(SIZINTI['buy'], ul(
+            ('<b>Destekçi paketi:</b> 2.14.0 sürümünden itibaren günlük bonus hakkını artırır, bir tema ve bir profil rozeti verir.', '<b>Supporter pack:</b> from version 2.14.0 it raises your daily bonuses and gives a theme and a profile badge.', '<b>Unterstützerpaket:</b> Ab Version 2.14.0 erhöht es deine Tagesboni und enthält ein Design und ein Profilabzeichen.', '<b>Pack Supporter :</b> à partir de la version 2.14.0, il augmente tes bonus du jour et donne un thème et un badge de profil.'),
+            ('<b>Altın bilet:</b> satışa açıldığında Google Play’den tek seferlik alınır, Sızıntı Yolu’nda alındığı ay için geçerlidir ve kendiliğinden yenilenmez. Yeni bir veri toplamaz.', '<b>Golden ticket:</b> once on sale, it is a one-time purchase through Google Play, valid on Leak Road for the month in which it is bought, and does not renew automatically. It collects no new data.', '<b>Goldenes Ticket:</b> Sobald es verkauft wird, ist es ein einmaliger Kauf über Google Play, gilt auf der Leak Road für den Monat des Kaufs und verlängert sich nicht automatisch. Es erfasst keine neuen Daten.', '<b>Ticket d’or :</b> une fois en vente, c’est un achat unique via Google Play, valable sur Leak Road pour le mois de l’achat, sans renouvellement automatique. Il ne collecte aucune nouvelle donnée.'))),
+        perm=swap(SIZINTI['perm'],
+            ('(reklam, Play Games, satın alma, hediye)', '(ads, Play Games, purchases, gifts)', '(Werbung, Play Games, Käufe, Geschenke)', '(publicités, Play Games, achats, cadeaux)'),
+            ('(Play Games, satın alma, hediye, çete)', '(Play Games, purchases, gifts, gangs)', '(Play Games, Käufe, Geschenke, Gangs)', '(Play Games, achats, cadeaux, gangs)')),
+        who2=swap(SIZINTI['who2'], ('Play Games, AdMob, ',) * 4, ('Play Games, AdMob (yalnızca 2.13.0 ve öncesi), ', 'Play Games, AdMob (only 2.13.0 and earlier), ', 'Play Games, AdMob (nur 2.13.0 und früher), ', 'Play Games, AdMob (seulement 2.13.0 et avant), ')),
+    )
+    SIZINTI['perm'] = swap(SIZINTI['perm'],
+        ('Google Play Faturalandırma ve reklam kimliği.', 'Google Play Billing and the advertising ID.', 'Google Play-Abrechnung und Werbe-ID.', 'facturation Google Play et identifiant publicitaire.'),
+        ('Google Play Faturalandırma; 2.13.0 ve önceki sürümlerde ayrıca reklam ve reklam kimliği.', 'Google Play Billing; in version 2.13.0 and earlier also ads and the advertising ID.', 'Google Play-Abrechnung; in Version 2.13.0 und früher auch Werbung und Werbe-ID.', 'facturation Google Play ; dans la version 2.13.0 et les précédentes, aussi la publicité et l’identifiant publicitaire.'))
+
 # ---------- Transit Empire 0.9.18: our gift server (LiveOps) ----------
 # OFF until the owner says 0.9.18 is about to be sent to the closed test. Then: True, set the day in 'date', run build-policies.py, publish.
 # Same server as Block Merge Rush and Sızıntı, so hosts, logs and keeping time are their checked texts.
