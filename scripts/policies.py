@@ -261,7 +261,7 @@ Z = mailto('Sizinti%20-%20Data%20deletion')
 SIZINTI = dict(
     file='sizinti/index.html', url='/sizinti/', icon='sizinti-icon', page='sizinti',
     name=('Sızıntı: Hacker Hayatı',) + ('Sizinti: Hacker Life',) * 3,
-    scope=('Bütün sürümler, en yenisi 2.10.0', 'All versions, latest 2.10.0', 'Alle Versionen, aktuell 2.10.0', 'Toutes les versions, la plus récente étant la 2.10.0'),
+    scope=('Bütün sürümler, en yenisi 2.13.0', 'All versions, latest 2.13.0', 'Alle Versionen, aktuell 2.13.0', 'Toutes les versions, la plus récente étant la 2.13.0'),
     short=SZ_SHORT,
     date=('28 Aralık 2026', 'December 28, 2026', '28. Dezember 2026', '28 décembre 2026'),
     phone=p('Oyun ilerlemen, ayarların ve işlenen satın alma fişleri telefonunda saklanır. Android yedeklemen açıksa bunlar kendi Google hesabının yedeğine girebilir; biz erişemeyiz.',
