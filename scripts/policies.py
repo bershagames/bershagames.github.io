@@ -263,7 +263,7 @@ SIZINTI = dict(
     name=('Sızıntı: Hacker Hayatı',) + ('Sizinti: Hacker Life',) * 3,
     scope=('Bütün sürümler, en yenisi 2.13.0', 'All versions, latest 2.13.0', 'Alle Versionen, aktuell 2.13.0', 'Toutes les versions, la plus récente étant la 2.13.0'),
     short=SZ_SHORT,
-    date=('28 Aralık 2026', 'December 28, 2026', '28. Dezember 2026', '28 décembre 2026'),
+    date=('29 Aralık 2026', 'December 29, 2026', '29. Dezember 2026', '29 décembre 2026'),
     phone=p('Oyun ilerlemen, ayarların ve işlenen satın alma fişleri telefonunda saklanır. Android yedeklemen açıksa bunlar kendi Google hesabının yedeğine girebilir; biz erişemeyiz.',
             'Your progress, settings and processed purchase receipts are stored on your phone. If Android backup is on, they may be included in your own Google account backup, which we cannot access.',
             'Fortschritt, Einstellungen und verarbeitete Kaufbelege werden auf deinem Handy gespeichert. Ist die Android-Sicherung aktiv, können sie in der Sicherung deines Google-Kontos landen; darauf haben wir keinen Zugriff.',
@@ -392,6 +392,14 @@ if BMR_BIRTHDAY:
         (' Geri alınamaz.</li>', ' This cannot be undone.</li>', ' Das lässt sich nicht rückgängig machen.</li>', ' C’est irréversible.</li>'),
         (' Girdiysen doğum günün de telefondan silinir. Geri alınamaz.</li>', ' Your birthday, if you entered it, is also deleted from the phone. This cannot be undone.</li>', ' Dein Geburtstag wird, falls du ihn eingegeben hast, ebenfalls vom Handy gelöscht. Das lässt sich nicht rückgängig machen.</li>', ' Ton anniversaire, si tu l’as indiqué, est aussi supprimé du téléphone. C’est irréversible.</li>'))
 
+# Sızıntı, all current versions: full list of the progress numbers, and what Play Games collects itself
+SIZINTI.update(
+    pgs=join(SIZINTI['pgs'], p('Google Play Games ayrıca kendi analiz ve tanılama verilerini toplar.', 'Google Play Games also collects its own analytics and diagnostics.', 'Google Play Games erfasst außerdem eigene Analyse- und Diagnosedaten.', 'Google Play Games collecte aussi ses propres données d’analyse et de diagnostic.')),
+    server=swap(SIZINTI['server'],
+        ('(seviye, kredi, sızma sayısı gibi sayılar)', '(numbers such as level, credits and hacks)', '(Zahlen wie Level, Credits und Hacks)', '(des chiffres comme le niveau, les crédits et les piratages)'),
+        ('(seviye, kredi, itibar, sızma, yıldız, bölge, koleksiyon, Sızıntı Yolu adımı ve Yeni Oyun+ sayıları)', '(numbers for level, credits, reputation, hacks, stars, districts, collection, Leak Road step and New Game+)', '(Zahlen zu Level, Credits, Ruf, Hacks, Sternen, Gebieten, Sammlung, Leak-Road-Stufe und New Game+)', '(des chiffres sur le niveau, les crédits, la réputation, les piratages, les étoiles, les zones, la collection, l’étape Leak Road et New Game+)')),
+)
+
 # ---------- Sızıntı 2.14.0: no ads, new Supporter pack, golden ticket ----------
 # OFF until the owner says 2.14.0 is about to be uploaded: the policy goes online BEFORE the bundle. Then: True, set the day in 'date',
 # run build-policies.py, publish. The golden ticket is named only here, nowhere else on the site, until the owner says it is on sale.
@@ -403,10 +411,6 @@ if SZ_214:
         short=swap(SIZINTI['short'],
             ('Reklamları Google AdMob gösterir.', 'Ads are shown by Google AdMob.', 'Werbung zeigt Google AdMob.', 'Les publicités sont diffusées par Google AdMob.'),
             ('2.14.0 sürümünden itibaren oyunda reklam yoktur.', 'From version 2.14.0 the game has no ads.', 'Ab Version 2.14.0 gibt es im Spiel keine Werbung.', 'À partir de la version 2.14.0, le jeu n’a pas de publicité.')),
-        pgs=join(SIZINTI['pgs'], p('Google Play Games ayrıca kendi analiz ve tanılama verilerini toplar.', 'Google Play Games also collects its own analytics and diagnostics.', 'Google Play Games erfasst außerdem eigene Analyse- und Diagnosedaten.', 'Google Play Games collecte aussi ses propres données d’analyse et de diagnostic.')),
-        server=swap(SIZINTI['server'],
-            ('(seviye, kredi, sızma sayısı gibi sayılar)', '(numbers such as level, credits and hacks)', '(Zahlen wie Level, Credits und Hacks)', '(des chiffres comme le niveau, les crédits et les piratages)'),
-            ('(seviye, kredi, itibar, sızma, yıldız, bölge, koleksiyon, Sızıntı Yolu adımı ve Yeni Oyun+ sayıları)', '(numbers for level, credits, reputation, hacks, stars, districts, collection, Leak Road step and New Game+)', '(Zahlen zu Level, Credits, Ruf, Hacks, Sternen, Gebieten, Sammlung, Leak-Road-Stufe und New Game+)', '(des chiffres sur le niveau, les crédits, la réputation, les piratages, les étoiles, les zones, la collection, l’étape Leak Road et New Game+)')),
         ads=join(p('<b>2.14.0 sürümünden itibaren oyunda reklam yoktur ve reklam kimliği kullanılmaz.</b> Aşağıdakiler yalnızca 2.13.0 ve önceki sürümler içindir:',
                    '<b>From version 2.14.0 the game has no ads and does not use the advertising ID.</b> The following applies only to version 2.13.0 and earlier:',
                    '<b>Ab Version 2.14.0 gibt es im Spiel keine Werbung, und die Werbe-ID wird nicht genutzt.</b> Das Folgende gilt nur für Version 2.13.0 und früher:',
