@@ -188,7 +188,7 @@ WAITING = {
                  ]),
         'faq': ('takvim', ('Kaçırdığım günü oynadım, neden Coin almadım?', 'I played a missed day. Why did I get no Coins?', 'Ich habe einen verpassten Tag nachgeholt. Warum gab es keine Münzen?', 'J’ai joué un jour manqué. Pourquoi n’ai-je pas reçu de pièces ?'), [
             ('Günlük ödül ve seri yalnızca o günün kendisinde sayılır. Sonradan oynadığın gün takvime işlenir.', 'The daily reward and streak count only on the day itself. A day you play later is marked in the calendar.', 'Tagesbelohnung und Serie zählen nur am Tag selbst. Ein nachgeholter Tag wird im Kalender markiert.', 'La récompense et la série ne comptent que le jour même. Un jour joué plus tard est marqué dans le calendrier.')], None),
-        'page': 'Puzzle section: after 60 levels come 8 new worlds; calendar for missed days in the daily section. Pictures bmr-takvim, bmr-lav, bmr-neon (640x1385) are in assets/img; the owner has newer ones in site-gorselleri-guncel.zip (winter event and ice blocks too).',
+        'page': 'Run scripts/release-bmr.py on release day: it opens the news, support answer, game page and policy together, then build and check.',
     },
     'transit 0.9.19': {   # goes on the site when the owner says 0.9.19 reached the testers; holds the news of 0.9.17 and 0.9.18 too (they never came out alone)
         # The policy is on the site already. Not to be announced: Play Games sign-in and cloud save. Reminders and gifts: not tried on a real phone yet.
