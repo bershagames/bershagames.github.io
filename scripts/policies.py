@@ -401,13 +401,13 @@ SIZINTI.update(
 )
 
 # ---------- Sızıntı 2.14.0: no ads, new Supporter pack, golden ticket ----------
-# OFF until the owner says 2.14.0 is about to be uploaded: the policy goes online BEFORE the bundle. Then: True, set the day in 'date',
-# run build-policies.py, publish. The golden ticket is named only here, nowhere else on the site, until the owner says it is on sale.
-SZ_214 = False
+# ON since 29 December 2026, just before 2.14.0 went to the closed test. The golden ticket is named only here, nowhere else on the site,
+# until the owner says it is on sale. The news and the game page wait in WAITING (content.py) until the owner says 2.14.0 is out.
+SZ_214 = True
 if SZ_214:
     SIZINTI.update(
         scope=tuple(x.replace('2.13.0', '2.14.0') for x in SIZINTI['scope']),
-        date=DATE,
+        date=('29 Aralık 2026', 'December 29, 2026', '29. Dezember 2026', '29 décembre 2026'),
         short=swap(SIZINTI['short'],
             ('Reklamları Google AdMob gösterir.', 'Ads are shown by Google AdMob.', 'Werbung zeigt Google AdMob.', 'Les publicités sont diffusées par Google AdMob.'),
             ('2.14.0 sürümünden itibaren oyunda reklam yoktur.', 'From version 2.14.0 the game has no ads.', 'Ab Version 2.14.0 gibt es im Spiel keine Werbung.', 'À partir de la version 2.14.0, le jeu n’a pas de publicité.')),
