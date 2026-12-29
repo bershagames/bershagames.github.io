@@ -375,7 +375,7 @@ TRANSIT = dict(
 )
 
 # ---------- Block Merge Rush after 1.0.16: birthday gift (1.0.18 and later) and rating window (1.0.17 and later) ----------
-# OFF until the owner says that 1.0.18 or 1.0.19 is open to everyone. Then: True, set today's date in BMR['date'], run build-policies.py, publish.
+# OFF until the owner says "yayınla": 1.0.19 is the version that opens to everyone. Then: True, set today's date in BMR['date'], run build-policies.py, publish.
 BMR_BIRTHDAY = False
 if BMR_BIRTHDAY:
     BMR['phone'] = join(BMR['phone'], p(
