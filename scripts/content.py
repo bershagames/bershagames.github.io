@@ -190,7 +190,7 @@ WAITING = {
             ('Açılış filminde altyazılar artık her zaman önde ve daha büyük.', 'Subtitles in the opening film are now always in front and larger.', 'Untertitel im Eröffnungsfilm liegen jetzt immer vorn und sind größer.', 'Les sous-titres du film d’ouverture sont maintenant toujours au premier plan et plus grands.'),
             ('Açılış filminin oda sahnelerindeki görüntü hatası düzeltildi.', 'A picture error in the room scenes of the opening film was fixed.', 'Ein Bildfehler in den Zimmerszenen des Eröffnungsfilms ist behoben.', 'Un défaut d’image dans les scènes de la chambre du film d’ouverture a été corrigé.'),
         ]),
-        'page': 'Replace the opening film (assets/video/blackline.mp4 and its poster) and bl-kalabalik (a frame of the old film). Do not write a price, system requirements or play time.',
+        'page': 'The old opening film was taken off the page: put the new one back as <section class="film"> after the intro (markup: git show b81a44a:games/blackline/index.html), and replace bl-kalabalik (a frame of the old film). Do not write a price, system requirements or play time.',
     },
     'transit 0.9.18': {   # goes on the site when the owner says it is in the closed test; holds the news of 0.9.17 too
         # Right BEFORE it is uploaded: TEW_LIVEOPS = True in scripts/policies.py (privacy and deletion pages).
