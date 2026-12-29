@@ -169,6 +169,8 @@ WAITING = {
         'page': 'Puzzle section: first 60 levels in 4 worlds, then endless puzzles in 8 more worlds; calendar in the daily section; pictures bmr-takvim, bmr-lav, bmr-neon (640x1385) are in assets/img.',
     },
     'transit 0.9.17': {   # goes on the site once 0.9.17 is in the closed test
+        # Same day: 0.9.16 -> 0.9.17 in the 'scope' line of TRANSIT in scripts/policies.py (the use of data did not change).
+        # 0.9.18 is prepared behind TEW_LIVEOPS in scripts/policies.py; the owner says when, right before it is sent to the test.
         'news': ('0.9.17', DEC,   # month it reaches the testers
                  ('Aktarmalı yolculuk geldi', 'Connecting passengers are here', 'Umsteigen ist da', 'Les correspondances arrivent'), [
                      ('Bir şehirde buluşan iki yolcu hattın, uçlardaki şehirleri tek aktarmayla bağlar.', 'Two passenger routes that meet in a city now link their far ends with one change.', 'Zwei Fahrgastlinien, die sich in einer Stadt treffen, verbinden ihre Endpunkte jetzt mit einem Umstieg.', 'Deux lignes de voyageurs qui se croisent dans une ville relient leurs extrémités avec un seul changement.'),

@@ -374,6 +374,55 @@ TRANSIT = dict(
                f'<b>Bei Google bleiben:</b> dein Kaufverlauf bei Google Play und dein Play-Games-Profil. Du verwaltest sie unter {ACCOUNT}.', f'<b>Ce qui reste chez Google :</b> ton historique d’achats Google Play et ton profil Play Games. Tu les gères sur {ACCOUNT}.')),
 )
 
+# ---------- Transit Empire 0.9.18: our gift server (LiveOps) ----------
+# OFF until the owner says 0.9.18 is about to be sent to the closed test. Then: True, set the day in 'date', run build-policies.py, publish.
+# Same server as Block Merge Rush and Sızıntı, so hosts, logs and keeping time are their checked texts.
+TEW_LIVEOPS = False
+if TEW_LIVEOPS:
+    TRANSIT.update(
+        scope=('Kapalı test, sürüm 0.9.18 ve öncesi', 'Closed test, version 0.9.18 and earlier', 'Geschlossener Test, Version 0.9.18 und früher', 'Test fermé, version 0.9.18 et antérieures'),
+        date=DATE,
+        short=swap(TRANSIT['short'],
+            ('Sunucumuz yalnızca satın almaları doğrulamak içindir.', 'Our server is only there to verify purchases.', 'Unser Server dient nur der Prüfung von Käufen.', 'Notre serveur sert uniquement à vérifier les achats.'),
+            ('Sunucumuz hediyeler, duyurular ve destek için küçük bir oyuncu kaydı ve ilerlemenle ilgili birkaç sayı tutar. Şirket adın ve şirket kaydın gönderilmez.', 'For gifts, announcements and support, our server keeps a small player record and a few numbers about your progress. Your company name and save are not sent.', 'Für Geschenke, Neuigkeiten und Support führt unser Server einen kleinen Spielereintrag und einige Zahlen zu deinem Fortschritt. Name und Spielstand deines Unternehmens werden nicht gesendet.', 'Pour les cadeaux, les annonces et l’assistance, notre serveur garde une petite fiche de joueur et quelques chiffres sur ta progression. Le nom et la sauvegarde de ton entreprise ne sont pas envoyés.')),
+        phone=swap(TRANSIT['phone'],
+            ('satın alma onayların ve indirilen', 'purchase confirmations and downloaded', 'Kaufbestätigungen und geladene', 'les confirmations d’achat et les morceaux'),
+            ('satın alma onayların, misafir kimliğin ve indirilen', 'purchase confirmations, your guest ID and downloaded', 'Kaufbestätigungen, deine Gast-ID und geladene', 'les confirmations d’achat, ton identifiant d’invité et les morceaux')),
+        server=join(
+            p('0.9.18 sürümünden itibaren oyun, hediye, hediye kodu, duyuru, destek ve uzaktan ayarlar için kendi sunucumuza bağlanır. Giriş yapmasan da rastgele bir misafir kimliği oluşur. <b>Şirket adın ve şirket kaydın bu sunucuya gönderilmez.</b> Sunucuda şunlar tutulur:',
+              'From version 0.9.18 the game connects to our own server for gifts, gift codes, announcements, support and remote settings. A random guest ID is created even if you do not sign in. <b>Your company name and company save are not sent to this server.</b> It keeps:',
+              'Ab Version 0.9.18 verbindet sich das Spiel für Geschenke, Geschenkcodes, Neuigkeiten, Support und Ferneinstellungen mit unserem eigenen Server. Auch ohne Anmeldung wird eine zufällige Gast-ID erstellt. <b>Name und Spielstand deines Unternehmens werden nicht an diesen Server gesendet.</b> Er speichert:',
+              'À partir de la version 0.9.18, le jeu se connecte à notre propre serveur pour les cadeaux, les codes cadeaux, les annonces, l’assistance et les réglages à distance. Un identifiant d’invité aléatoire est créé même sans connexion. <b>Le nom et la sauvegarde de ton entreprise ne lui sont pas envoyés.</b> Il conserve :'),
+            ul(GUEST, always('destek kodu', 'support code', 'Supportcode', 'code d’assistance'), support('0.9.18'),
+               ('<b>Duyurular:</b> hangi duyuruları gördüğün.', '<b>Announcements:</b> which announcements you have seen.', '<b>Neuigkeiten:</b> welche Mitteilungen du gesehen hast.', '<b>Annonces :</b> les annonces que tu as vues.'),
+               ('<b>Oyundaki ilerlemen:</b> sana yardım edebilmek için şirket değeri, nakit, Altın, seviye, aşama, araç, hat ve ülke sayısı, dünya sırası, sezon kademesi ve oyun günü.',
+                '<b>Your in-game progress:</b> so that we can help you, company value, cash, Gold, level, stage, number of vehicles, routes and countries, world rank, season tier and game day.',
+                '<b>Dein Spielfortschritt:</b> damit wir dir helfen können: Unternehmenswert, Bargeld, Gold, Level, Phase, Zahl der Fahrzeuge, Linien und Länder, Weltrang, Saisonstufe und Spieltag.',
+                '<b>Ta progression dans le jeu :</b> pour pouvoir t’aider, la valeur de l’entreprise, l’argent, l’Or, le niveau, l’étape, le nombre de véhicules, de lignes et de pays, le rang mondial, le palier de saison et le jour de jeu.'),
+               LOGS),
+            NOSALE,
+            swap(TRANSIT['server'],
+                (' Hediye sunucusuna bağlanmaz ve şirket kayıtların sunucumuza gönderilmez. İşlenenler:', ' The game does not use a gift server, and your company saves are not sent to our server. It processes:', ' Einen Geschenkserver nutzt das Spiel nicht, und deine Spielstände werden nicht an unseren Server gesendet. Verarbeitet werden:', ' Le jeu n’utilise pas de serveur de cadeaux et tes parties ne sont pas envoyées à notre serveur. Il traite :'),
+                (' Bu, yukarıdaki sunucudan ayrıdır. İşlenenler:', ' It is separate from the server above. It processes:', ' Er ist vom oben genannten Server getrennt. Verarbeitet werden:', ' Il est distinct du serveur décrit plus haut. Il traite :'))),
+        perm=swap(TRANSIT['perm'],
+            ('(harita, reklam, Play Games, satın alma)', '(map, ads, Play Games, purchases)', '(Karte, Werbung, Play Games, Käufe)', '(carte, publicités, Play Games, achats)'),
+            ('(harita, reklam, Play Games, satın alma, hediye ve destek)', '(map, ads, Play Games, purchases, gifts and support)', '(Karte, Werbung, Play Games, Käufe, Geschenke und Support)', '(carte, publicités, Play Games, achats, cadeaux et assistance)')),
+        who2=swap(TRANSIT['who2'], ('<ul>',) * 4, tuple(f'<ul><li>{x}</li>' for x in HOSTS)),
+        keep=swap(TRANSIT['keep'], tuple(f'<li>{x}</li>' for x in PHONE_KEEP), tuple(f'<li>{a}</li><li>{b}</li>' for a, b in zip(PHONE_KEEP, SERVER_KEEP))),
+        delete=join(
+            ul((f'<b>Önce kodunu kopyala, sonra bize yaz:</b> <b>Ayarlar → Hesap</b> bölümündeki <b>destek kodunu</b> {W} adresine gönder, sunucumuzdaki kaydı biz sileriz. Kodu kopyalamadan oyunun verilerini silersen ya da oyunu kaldırırsan kaydını bulamayız.',
+                f'<b>Copy your code first, then write to us:</b> send the <b>support code</b> under <b>Settings → Account</b> to {W} and we will delete the record on our server. If you delete the game’s data or uninstall the game before copying the code, we cannot find your record.',
+                f'<b>Erst den Code kopieren, dann schreiben:</b> Schick den <b>Supportcode</b> unter <b>Settings → Account</b> an {W}, und wir löschen den Eintrag auf unserem Server. Löschst du vorher die Spieldaten oder das Spiel, können wir deinen Eintrag nicht mehr finden.',
+                f'<b>Copie d’abord ton code, puis écris-nous :</b> envoie le <b>code d’assistance</b> affiché dans <b>Settings → Account</b> à {W} et nous supprimerons la fiche sur notre serveur. Si tu effaces les données du jeu ou le désinstalles avant de copier le code, nous ne pourrons plus retrouver ta fiche.')),
+            swap(TRANSIT['delete'],
+                ('Sunucudaki oyuncu kaydını, bu oyunun bulut kayıtlarını ve telefondaki bütün kayıtları siler.', 'It deletes the player record on our server, this game’s cloud saves and every save on the phone.', 'Das löscht den Spielereintrag auf unserem Server, die Cloud-Spielstände dieses Spiels und alle Spielstände auf dem Handy.', 'Cela supprime ta fiche sur notre serveur, les sauvegardes en ligne de ce jeu et toutes les parties du téléphone.'),
+                ('Satın alma doğrulama sunucusundaki kaydı, bu oyunun bulut kayıtlarını, telefondaki bütün kayıtları ve misafir kimliğini siler. Hediye ve destek sunucumuzdaki kaydı silmez; onun için destek kodunu bize gönder.', 'It deletes the record on the purchase verification server, this game’s cloud saves, every save on the phone and your guest ID. It does not delete the record on our gift and support server; for that, send us your support code.', 'Das löscht den Eintrag auf dem Prüfserver für Käufe, die Cloud-Spielstände dieses Spiels, alle Spielstände auf dem Handy und deine Gast-ID. Den Eintrag auf unserem Geschenk- und Supportserver löscht es nicht; schick uns dafür deinen Supportcode.', 'Cela supprime la fiche sur le serveur de vérification des achats, les sauvegardes en ligne de ce jeu, toutes les parties du téléphone et ton identifiant d’invité. Cela ne supprime pas la fiche sur notre serveur de cadeaux et d’assistance ; pour cela, envoie-nous ton code d’assistance.')),
+            p('Sunucudaki kaydı silince misafir özetin, bağlantı günlerin, oyundaki ilerlemen, notlar ve destek mesajların kalıcı olarak silinir. Hediye kayıtları seninle bağı kalmadan durur. Veritabanının kısa süreli yedeklerinden de zamanla silinir. Oyunu yeniden açarsan yeni bir kayıt oluşur.',
+              'Deleting the record on our server permanently removes your guest hash, connection days, in-game progress, notes and support messages. Gift records stay without any link to you. The data also expires from the database’s short-term backups. If you open the game again, a new record is created.',
+              'Beim Löschen auf unserem Server entfernen wir dauerhaft deinen Gast-Hash, Verbindungstage, Spielfortschritt, Notizen und Supportnachrichten. Geschenkeinträge bleiben ohne Bezug zu dir bestehen. Auch aus den kurzfristigen Sicherungen der Datenbank verschwinden die Daten mit der Zeit. Öffnest du das Spiel wieder, entsteht ein neuer Eintrag.',
+              'La suppression sur notre serveur efface définitivement ton empreinte d’invité, tes jours de connexion, ta progression, les notes et tes messages d’assistance. Les cadeaux restent enregistrés sans lien avec toi. Les données disparaissent aussi avec le temps des sauvegardes à court terme de la base. Si tu rouvres le jeu, une nouvelle fiche est créée.')),
+    )
+
 GAMES = [BMR, SIZINTI, TRANSIT]
 
 
