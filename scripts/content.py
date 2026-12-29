@@ -69,6 +69,13 @@ NEWS = {
     ],
     'blackline': [
         ('0.1', DEC,
+         ('Açılış filmi baştan yapıldı', 'The opening film was remade', 'Der Eröffnungsfilm ist neu', 'Le film d’ouverture a été refait'), [
+             ('Açılış filmine yağmurlu bir gece pazarı eklendi: tezgâhlar, pazarcılar, müşteriler ve kalabalık.', 'The opening film now has a night market in the rain, with stalls, traders, customers and a crowd.', 'Im Eröffnungsfilm gibt es jetzt einen Nachtmarkt im Regen, mit Ständen, Händlern, Kunden und Menschenmenge.', 'Le film d’ouverture a maintenant un marché de nuit sous la pluie, avec des étals, des marchands, des clients et la foule.'),
+             ('Şehir sahneleri yenilendi: eski apartmanlar, neon tabelalar ve ışıkları yanan gökdelenler.', 'The city scenes are new: old apartment houses, neon signs and towers with lit windows.', 'Die Stadtszenen sind neu: alte Wohnhäuser, Neonschilder und Hochhäuser mit hellen Fenstern.', 'Les scènes de la ville sont nouvelles : vieux immeubles, enseignes au néon et tours aux fenêtres allumées.'),
+             ('Altyazılar artık her zaman önde ve daha büyük.', 'Subtitles are now always in front and larger.', 'Untertitel liegen jetzt immer vorn und sind größer.', 'Les sous-titres sont maintenant toujours au premier plan et plus grands.'),
+             ('Filmin oda sahnelerindeki görüntü hatası düzeltildi.', 'A picture error in the room scenes of the film was fixed.', 'Ein Bildfehler in den Zimmerszenen des Films ist behoben.', 'Un défaut d’image dans les scènes de la chambre a été corrigé.'),
+         ]),
+        ('0.1', DEC,
          ('Gerçekçi eller, kısa filmler, yeni telefonlar', 'Realistic hands, story films, new phones', 'Echte Hände, Kurzfilme, neue Handys', 'Mains réalistes, courts films, nouveaux téléphones'), [
              ('Karakterin elleri yenilendi: tavayı, kupayı, telefonu, klavyeyi ve kapı kolunu daha doğal tutuyor.', 'The character’s hands were remade: pans, mugs, phones, the keyboard and door handles are held more naturally.', 'Die Hände der Spielfigur sind neu: Pfanne, Tasse, Handy, Tastatur und Türgriff hält sie jetzt natürlicher.', 'Les mains du personnage ont été refaites : poêle, tasse, téléphone, clavier et poignée de porte sont tenus plus naturellement.'),
              ('Ana görevlerin arasına hikâyeyi anlatan 14 kısa film geldi.', '14 short films that tell the story now play between the main jobs.', 'Zwischen den Hauptaufträgen erzählen jetzt 14 Kurzfilme die Geschichte.', '14 courts films racontent maintenant l’histoire entre les missions principales.'),
@@ -184,16 +191,6 @@ WAITING = {
         'faq': ('destekci', ('Sızıntı’da Destekçi paketi almıştım, reklam kalktığına göre ne oldu?', 'I bought the Supporter pack in Sizinti. What happens now that ads are gone?', 'Ich habe in Sizinti das Unterstützerpaket gekauft. Was gilt jetzt ohne Werbung?', 'J’avais acheté le pack Supporter dans Sizinti. Que devient-il sans publicité ?'), [
             ('Paketin sürüyor. Günlük bonus hakların aynı kaldı ve paketi almayanlardan daha fazla, teman ve rozetin de duruyor.', 'Your pack still works. Your daily bonuses are unchanged and higher than without the pack, and you keep the theme and badge.', 'Dein Paket gilt weiter. Deine Tagesboni bleiben gleich und sind höher als ohne Paket, Design und Abzeichen behältst du.', 'Ton pack reste valable. Tes bonus du jour ne changent pas et sont plus nombreux que sans le pack, et tu gardes le thème et le badge.')], None),
         'page': 'Game page facts: "Reklam ve satın alma / İkisi de var" becomes "Reklam: Yok" and "Satın alma: Uygulama içi satın alma var"; add "Reklamsız" to the page. Support: the reward-ad answer is then only for Block Merge Rush and Transit Empire. Picture sz-cete-214 instead of sz-cete (prize line removed until the first gang prizes are given out).',
-    },
-    'blackline film': {   # goes on the site together with the new film: 0.1, build of 29 December
-        'news': ('0.1', DEC,
-                 ('Açılış filmi baştan yapıldı', 'The opening film was remade', 'Der Eröffnungsfilm ist neu', 'Le film d’ouverture a été refait'), [
-                     ('Açılış filmine yağmurlu bir gece pazarı eklendi: tezgâhlar, pazarcılar, müşteriler ve kalabalık.', 'The opening film now has a night market in the rain, with stalls, traders, customers and a crowd.', 'Im Eröffnungsfilm gibt es jetzt einen Nachtmarkt im Regen, mit Ständen, Händlern, Kunden und Menschenmenge.', 'Le film d’ouverture a maintenant un marché de nuit sous la pluie, avec des étals, des marchands, des clients et la foule.'),
-                     ('Şehir sahneleri yenilendi: eski apartmanlar, neon tabelalar ve ışıkları yanan gökdelenler.', 'The city scenes are new: old apartment houses, neon signs and towers with lit windows.', 'Die Stadtszenen sind neu: alte Wohnhäuser, Neonschilder und Hochhäuser mit hellen Fenstern.', 'Les scènes de la ville sont nouvelles : vieux immeubles, enseignes au néon et tours aux fenêtres allumées.'),
-                     ('Altyazılar artık her zaman önde ve daha büyük.', 'Subtitles are now always in front and larger.', 'Untertitel liegen jetzt immer vorn und sind größer.', 'Les sous-titres sont maintenant toujours au premier plan et plus grands.'),
-                     ('Filmin oda sahnelerindeki görüntü hatası düzeltildi.', 'A picture error in the room scenes of the film was fixed.', 'Ein Bildfehler in den Zimmerszenen des Films ist behoben.', 'Un défaut d’image dans les scènes de la chambre a été corrigé.'),
-                 ]),
-        'page': 'Film: <section class="film"> after the intro (markup: git show b81a44a:games/blackline/index.html), 1 min 53 s, speech and subtitles Turkish. The first file we got had lost the rain and fine detail to compression; wait for a better export. Do not write a price, system requirements or play time.',
     },
     'transit 0.9.18': {   # goes on the site when the owner says it is in the closed test; holds the news of 0.9.17 too
         # Right BEFORE it is uploaded: TEW_LIVEOPS = True in scripts/policies.py (privacy and deletion pages).
