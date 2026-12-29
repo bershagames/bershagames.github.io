@@ -476,6 +476,23 @@ if TEW_LIVEOPS:
               'La suppression sur notre serveur efface définitivement ton empreinte d’invité, tes jours de connexion, ta progression, les notes et tes messages d’assistance. Les cadeaux restent enregistrés sans lien avec toi. Les données disparaissent aussi avec le temps des sauvegardes à court terme de la base. Si tu rouvres le jeu, une nouvelle fiche est créée.')),
     )
 
+# ---------- Transit Empire 0.9.19: optional reminders ----------
+# OFF until the owner says 0.9.19 is about to be sent to the closed test (it comes after 0.9.18, so TEW_LIVEOPS is already True then).
+# Then: True, set the day in 'date', run build-policies.py, publish. Reminders are planned on the phone; no notification ID, nothing is sent.
+TEW_REMINDERS = False
+if TEW_REMINDERS:
+    assert TEW_LIVEOPS, '0.9.19 also holds the gift server of 0.9.18'
+    TRANSIT.update(
+        scope=tuple(x.replace('0.9.18', '0.9.19') for x in TRANSIT['scope']),
+        date=DATE,
+        push=p('<b>Hatırlatmalar (0.9.19 ve sonrası):</b> yalnızca sen istersen açılır ve <b>Ayarlar → Hatırlatmalar</b> bölümünden kapatılır. Telefonunda planlanır; bildirim kimliği oluşmaz, sunucumuza ya da başka bir hizmete veri gönderilmez. 0.9.18 ve önceki sürümler bildirim göndermez.',
+               '<b>Reminders (0.9.19 and later):</b> they are on only if you want them, and you can switch them off in <b>Settings → Reminders</b>. They are planned on your phone; no notification ID is created and no data is sent to our server or any other service. Version 0.9.18 and earlier send no notifications.',
+               '<b>Erinnerungen (ab 0.9.19):</b> Sie sind nur an, wenn du es möchtest, und lassen sich unter <b>Settings → Reminders</b> ausschalten. Geplant werden sie auf deinem Handy; es entsteht keine Benachrichtigungs-ID, und es gehen keine Daten an unseren Server oder andere Dienste. Version 0.9.18 und früher sendet keine Benachrichtigungen.',
+               '<b>Rappels (à partir de 0.9.19) :</b> ils ne sont activés que si tu le souhaites et se désactivent dans <b>Settings → Reminders</b>. Ils sont programmés sur ton téléphone ; aucun identifiant de notification n’est créé et aucune donnée n’est envoyée à notre serveur ni à un autre service. La version 0.9.18 et les précédentes n’envoient pas de notifications.'),
+        perm=join(TRANSIT['perm'],
+            p('Bildirim izni (0.9.19 ve sonrası) yalnızca hatırlatmalara “Evet” dersen istenir.', 'Notification permission (0.9.19 and later) is requested only if you say “Yes” to reminders.', 'Die Erlaubnis für Benachrichtigungen (ab 0.9.19) wird nur angefragt, wenn du Erinnerungen mit „Ja“ zustimmst.', 'L’autorisation de notification (à partir de 0.9.19) n’est demandée que si tu réponds « Oui » aux rappels.')),
+    )
+
 GAMES = [BMR, SIZINTI, TRANSIT]
 
 
