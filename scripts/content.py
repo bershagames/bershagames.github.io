@@ -76,6 +76,13 @@ NEWS = {
     ],
     'blackline': [
         ('0.1', DEC,
+         ('Aydınlık evler, gerçek aynalar', 'Brighter homes, real mirrors', 'Hellere Wohnungen, echte Spiegel', 'Des logements plus clairs, de vrais miroirs'), [
+             ('Evler gündüzleri artık gün ışığıyla aydınlanıyor.', 'Homes are now lit by daylight during the day.', 'Tagsüber fällt jetzt Tageslicht in die Wohnungen.', 'En journée, la lumière du jour éclaire maintenant les logements.'),
+             ('Bütün evlerdeki aynalarda karakterini görebiliyorsun.', 'You can see your character in the mirrors of every home.', 'In den Spiegeln aller Wohnungen siehst du deine Spielfigur.', 'Tu vois ton personnage dans les miroirs de tous les logements.'),
+             ('Kediyi severken el artık her yerde kediye ulaşıyor.', 'When you pet the cat, your hand now reaches it wherever it sits.', 'Beim Streicheln erreicht deine Hand die Katze jetzt überall, wo sie sitzt.', 'Quand tu caresses le chat, ta main l’atteint maintenant où qu’il soit.'),
+             ('Hikâyenin ara filmlerine gece pazarında geçen yeni sahneler eklendi.', 'The story films have new scenes set at the night market.', 'Die Kurzfilme der Geschichte haben neue Szenen auf dem Nachtmarkt.', 'Les courts films de l’histoire ont de nouvelles scènes au marché de nuit.'),
+         ]),
+        ('0.1', DEC,
          ('Açılış filmi baştan yapıldı', 'The opening film was remade', 'Der Eröffnungsfilm ist neu', 'Le film d’ouverture a été refait'), [
              ('Açılış filmine yağmurlu bir gece pazarı eklendi: tezgâhlar, pazarcılar, müşteriler ve kalabalık.', 'The opening film now has a night market in the rain, with stalls, traders, customers and a crowd.', 'Im Eröffnungsfilm gibt es jetzt einen Nachtmarkt im Regen, mit Ständen, Händlern, Kunden und Menschenmenge.', 'Le film d’ouverture a maintenant un marché de nuit sous la pluie, avec des étals, des marchands, des clients et la foule.'),
              ('Şehir sahneleri yenilendi: eski apartmanlar, neon tabelalar ve ışıkları yanan gökdelenler.', 'The city scenes are new: old apartment houses, neon signs and towers with lit windows.', 'Die Stadtszenen sind neu: alte Wohnhäuser, Neonschilder und Hochhäuser mit hellen Fenstern.', 'Les scènes de la ville sont nouvelles : vieux immeubles, enseignes au néon et tours aux fenêtres allumées.'),
