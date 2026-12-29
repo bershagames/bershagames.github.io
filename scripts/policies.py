@@ -374,6 +374,19 @@ TRANSIT = dict(
                f'<b>Bei Google bleiben:</b> dein Kaufverlauf bei Google Play und dein Play-Games-Profil. Du verwaltest sie unter {ACCOUNT}.', f'<b>Ce qui reste chez Google :</b> ton historique d’achats Google Play et ton profil Play Games. Tu les gères sur {ACCOUNT}.')),
 )
 
+# ---------- Block Merge Rush 1.0.19: birthday gift ----------
+# OFF until the owner says "yayınla" (when 1.0.19 is open to everyone). Then: True, set today's date in BMR['date'], run build-policies.py, publish.
+BMR_BIRTHDAY = False
+if BMR_BIRTHDAY:
+    BMR['phone'] = join(BMR['phone'], p(
+        '<b>Doğum günü hediyesi (1.0.19 ve sonrası)</b> isteğe bağlıdır. İstersen yalnızca gün ve ay girersin, yıl sorulmaz. Tarih telefonunda saklanır, sunucumuza gönderilmez. Hediyeni alınca o günün tarihi oyun kaydına da yazılır; Play Games’e girdiysen kendi Google hesabındaki bulut kaydında da bulunur.',
+        '<b>The birthday gift (1.0.19 and later)</b> is optional. If you want it, you enter only the day and month; we do not ask for the year. The date is stored on your phone and is not sent to our server. When you take the gift, the date of that day is also written into your save; if you are signed in to Play Games, it is also in the cloud save in your own Google account.',
+        '<b>Das Geburtstagsgeschenk (ab 1.0.19)</b> ist freiwillig. Wenn du es möchtest, gibst du nur Tag und Monat ein; nach dem Jahr fragen wir nicht. Das Datum wird auf deinem Handy gespeichert und nicht an unseren Server gesendet. Wenn du das Geschenk abholst, wird das Datum dieses Tages auch in deinen Spielstand geschrieben; bist du bei Play Games angemeldet, steht es auch im Cloud-Spielstand in deinem eigenen Google-Konto.',
+        '<b>Le cadeau d’anniversaire (à partir de 1.0.19)</b> est facultatif. Si tu le souhaites, tu indiques seulement le jour et le mois ; nous ne demandons pas l’année. La date est enregistrée sur ton téléphone et n’est pas envoyée à notre serveur. Quand tu prends le cadeau, la date de ce jour est aussi inscrite dans ta partie ; si tu es connecté à Play Games, elle figure aussi dans la sauvegarde en ligne de ton propre compte Google.'))
+    BMR['delete'] = swap(BMR['delete'],
+        (' Geri alınamaz.</li>', ' This cannot be undone.</li>', ' Das lässt sich nicht rückgängig machen.</li>', ' C’est irréversible.</li>'),
+        (' Girdiysen doğum günün de telefondan silinir. Geri alınamaz.</li>', ' Your birthday, if you entered it, is also deleted from the phone. This cannot be undone.</li>', ' Dein Geburtstag wird, falls du ihn eingegeben hast, ebenfalls vom Handy gelöscht. Das lässt sich nicht rückgängig machen.</li>', ' Ton anniversaire, si tu l’as indiqué, est aussi supprimé du téléphone. C’est irréversible.</li>'))
+
 # ---------- Transit Empire 0.9.18: our gift server (LiveOps) ----------
 # OFF until the owner says 0.9.18 is about to be sent to the closed test. Then: True, set the day in 'date', run build-policies.py, publish.
 # Same server as Block Merge Rush and Sızıntı, so hosts, logs and keeping time are their checked texts.
