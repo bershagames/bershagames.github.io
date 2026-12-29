@@ -428,9 +428,9 @@ if SZ_214:
         ('Google Play Faturalandırma; 2.13.0 ve önceki sürümlerde ayrıca reklam ve reklam kimliği.', 'Google Play Billing; in version 2.13.0 and earlier also ads and the advertising ID.', 'Google Play-Abrechnung; in Version 2.13.0 und früher auch Werbung und Werbe-ID.', 'facturation Google Play ; dans la version 2.13.0 et les précédentes, aussi la publicité et l’identifiant publicitaire.'))
 
 # ---------- Transit Empire 0.9.18: our gift server (LiveOps) ----------
-# OFF until the owner says 0.9.18 is about to be sent to the closed test. Then: True, set the day in 'date', run build-policies.py, publish.
+# ON: 0.9.19 went to the closed test in December 2026; 0.9.17 and 0.9.18 never came out on their own.
 # Same server as Block Merge Rush and Sızıntı, so hosts, logs and keeping time are their checked texts.
-TEW_LIVEOPS = False
+TEW_LIVEOPS = True
 if TEW_LIVEOPS:
     TRANSIT.update(
         scope=('Kapalı test, sürüm 0.9.18 ve öncesi', 'Closed test, version 0.9.18 and earlier', 'Geschlossener Test, Version 0.9.18 und früher', 'Test fermé, version 0.9.18 et antérieures'),
@@ -477,14 +477,13 @@ if TEW_LIVEOPS:
     )
 
 # ---------- Transit Empire 0.9.19: optional reminders ----------
-# OFF until the owner says 0.9.19 is about to be sent to the closed test (it comes after 0.9.18, so TEW_LIVEOPS is already True then).
-# Then: True, set the day in 'date', run build-policies.py, publish. Reminders are planned on the phone; no notification ID, nothing is sent.
-TEW_REMINDERS = False
+# ON, together with TEW_LIVEOPS. Reminders are planned on the phone; no notification ID, nothing is sent.
+TEW_REMINDERS = True
 if TEW_REMINDERS:
     assert TEW_LIVEOPS, '0.9.19 also holds the gift server of 0.9.18'
     TRANSIT.update(
         scope=tuple(x.replace('0.9.18', '0.9.19') for x in TRANSIT['scope']),
-        date=DATE,
+        date=('29 Aralık 2026', 'December 29, 2026', '29. Dezember 2026', '29 décembre 2026'),
         push=p('<b>Hatırlatmalar (0.9.19 ve sonrası):</b> yalnızca sen istersen açılır ve <b>Ayarlar → Hatırlatmalar</b> bölümünden kapatılır. Telefonunda planlanır; bildirim kimliği oluşmaz, sunucumuza ya da başka bir hizmete veri gönderilmez. 0.9.18 ve önceki sürümler bildirim göndermez.',
                '<b>Reminders (0.9.19 and later):</b> they are on only if you want them, and you can switch them off in <b>Settings → Reminders</b>. They are planned on your phone; no notification ID is created and no data is sent to our server or any other service. Version 0.9.18 and earlier send no notifications.',
                '<b>Erinnerungen (ab 0.9.19):</b> Sie sind nur an, wenn du es möchtest, und lassen sich unter <b>Settings → Reminders</b> ausschalten. Geplant werden sie auf deinem Handy; es entsteht keine Benachrichtigungs-ID, und es gehen keine Daten an unseren Server oder andere Dienste. Version 0.9.18 und früher sendet keine Benachrichtigungen.',
