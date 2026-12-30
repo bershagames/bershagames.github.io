@@ -79,21 +79,49 @@
     matchMedia('(min-width:901px)').addEventListener('change', () => set(false));
     bar.querySelectorAll('.menu a').forEach((a) => { if (!a.hash && a.pathname === location.pathname) a.setAttribute('aria-current', 'page'); });
   }
-  /* test and support forms: post to the studio's own Google Apps Script (scripts/test-form.gs), which mails the message; if that fails, the text to send by hand is shown */
+  /* what the studio's panel put on the site (assets/panel.json): a notice at the top and news that are not built into the pages yet.
+     Everything is set as text, never as HTML. News of the file are also built in by scripts/content.py, and then not shown twice. */
+  const four = (o) => o && ['tr', 'en', 'de', 'fr'].every((l) => typeof o[l] === 'string' && o[l]), el = (n, c, x) => { const e = document.createElement(n); if (c) e.className = c; if (x) e.textContent = x; return e; };
+  const texts = (e, o) => { ['tr', 'en', 'de', 'fr'].forEach((l) => e.setAttribute('data-' + l, o[l])); e.textContent = o[document.documentElement.lang] || o.en; return e; };
+  const newer = (a, b) => { const x = String(a).split(/\D+/), y = String(b).split(/\D+/); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; } return false; };
+  const notice = (n) => {
+    if (!n || !four(n.texts) || n.until && !(Date.parse(n.until) > Date.now())) return;
+    let off = null; try { off = sessionStorage.getItem('bg-notice'); } catch (_) {} if (off === n.texts.tr) return;
+    const bar = el('aside', 'pnotice'), ok1 = typeof n.url === 'string' && /^(\/(?!\/)|https:\/\/play\.google\.com\/)/.test(n.url), t = texts(el(ok1 ? 'a' : 'span'), n.texts), x = el('button', '', '×');
+    if (ok1) t.href = n.url; t.setAttribute('data-tr', n.texts.tr); x.type = 'button'; x.setAttribute('aria-label', T[here in T ? here : 'en'].close);
+    x.addEventListener('click', () => { bar.remove(); try { sessionStorage.setItem('bg-notice', n.texts.tr); } catch (_) {} });
+    bar.append(t, x); document.querySelector('.skip').after(bar);
+  };
+  const fresh = (list) => {
+    const l = T[here] ? here : 'en', when = (m) => { const d = new Intl.DateTimeFormat(l, { month: 'long', year: 'numeric' }).format(new Date(m + '-15T12:00:00Z')); return d[0].toLocaleUpperCase(l) + d.slice(1); };
+    [...list].reverse().forEach((n) => {
+      if (!n || !/^[a-z]+$/.test(n.game) || !four(n.title) || !n.items || !Array.isArray(n.items[l]) || !/^20\d\d-\d\d$/.test(n.month)) return;
+      const box = document.querySelector('.ngame#' + n.game + ' .nlist'), top = box && box.querySelector('.ver b');
+      if (top && newer(n.version, top.textContent)) {
+        const a = el('article'), v = el('p', 'ver'), u = el('ul'); v.append(el('b', '', n.version), el('span', '', when(n.month))); n.items[l].forEach((i) => u.append(el('li', '', String(i)))); a.append(el('h3', '', n.title[l]), v, u); box.prepend(a);
+      }
+      const li = document.querySelector('.fresh .n-' + n.game), ver = li && li.querySelector('.ver b');
+      if (ver && newer(n.version, ver.textContent)) { ver.textContent = n.version; li.querySelector('.ver span').textContent = when(n.month); li.querySelector('a > span > b').textContent = n.title[l]; }
+    });
+  };
+  fetch('/assets/panel.json', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((p) => { if (!p) return; notice(p.notice); if (own && Array.isArray(p.news)) fresh(p.news); }).catch(() => {});
+  /* test and support forms: a copy goes to the studio's own server, so the message is also in the panel. They post to the studio's own Google Apps Script (scripts/test-form.gs), which mails the message; if that fails, the text to send by hand is shown */
   const wire = (form, read) => {
     const $ = (c) => form.querySelector(c), after = $('.after'), pre = after.querySelector('pre'), done = after.querySelector('.done'), send = $('[type=submit]'), wait = $('.wait'), sent = $('.sent');
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault(); if (send.disabled) return;
-      const { checks, body, text } = read(), mail = form.mail.value.trim();
+      const { checks, body, text, panel } = read(), mail = form.mail.value.trim();
       checks.push(['mail', form.mail, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) && form.mail.checkValidity()]);
       checks.forEach(([id, e, good]) => { $('#e-' + id).hidden = good; e.setAttribute('aria-invalid', String(!good)); });
       const first = checks.find((c) => !c[2]); if (first) { first[1].focus(); return; }
       after.hidden = true; done.hidden = true; send.disabled = true; wait.hidden = false;
+      const copy = fetch('https://liveops-api-ylwvsfrblq-ew.a.run.app/v1/site/messages', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...panel, email: mail, lang: T[here] ? here : 'en', web: form.web.value }) }).then((r) => r.ok).catch(() => false);
       let good = false; const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
       try {
         const res = await fetch(form.dataset.endpoint, { method: 'POST', body: new URLSearchParams({ ...body, mail, dil: here, web: form.web.value }), signal: stop.signal });
         good = (await res.json()).ok === true;
       } catch (_) {}
+      if (!good) good = await Promise.race([copy, new Promise((r) => setTimeout(() => r(false), 12000))]);
       clearTimeout(timer); send.disabled = false; wait.hidden = true;
       if (good) { form.classList.add('ok'); sent.hidden = false; sent.focus(); return; }
       pre.textContent = text(mail); after.hidden = false; after.scrollIntoView({ block: 'nearest' });
@@ -106,7 +134,7 @@
     if (box1) box1.checked = true;
     wire(join, () => {
       const games = [...join.oyun].filter((e) => e.checked).map((e) => e.value);
-      return { checks: [['oyun', join.oyun[0], games.length > 0]], body: { oyun: games.join(',') },
+      return { checks: [['oyun', join.oyun[0], games.length > 0]], body: { oyun: games.join(',') }, panel: { kind: 'test', games },
         text: (mail) => 'Oyun / Game: ' + games.map((e) => ({ sizinti: 'Sizinti', transit: 'Transit Empire: World' })[e]).join(' + ') + '\nGoogle Play: ' + mail + '\nDil / Language: ' + here.toUpperCase() };
     });
   }
@@ -115,7 +143,7 @@
     const shown = (s) => s.selectedOptions[0].textContent;
     /* "destek", not "oyun": a script without support answers no, so a message is never lost as a test request */
     wire(help, () => ({ checks: [['oyun', help.oyun, !!help.oyun.value], ['konu', help.konu, !!help.konu.value], ['mesaj', help.mesaj, help.mesaj.value.trim().length > 4]],
-      body: { destek: help.oyun.value, konu: help.konu.value, mesaj: help.mesaj.value.trim() },
+      body: { destek: help.oyun.value, konu: help.konu.value, mesaj: help.mesaj.value.trim() }, panel: { kind: 'support', game: help.oyun.value, topic: help.konu.value, text: help.mesaj.value.trim() },
       text: (mail) => shown(help.oyun) + ' / ' + shown(help.konu) + '\n' + mail + ' / ' + here.toUpperCase() + '\n\n' + help.mesaj.value.trim() }));
   }
   /* an answer linked from elsewhere opens on arrival */
