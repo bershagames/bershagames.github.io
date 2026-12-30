@@ -509,8 +509,8 @@ TEW_REMINDERS = True
 if TEW_REMINDERS:
     assert TEW_LIVEOPS, '0.9.19 also holds the gift server of 0.9.18'
     TRANSIT.update(
-        scope=tuple(x.replace('0.9.18', '0.9.19') for x in TRANSIT['scope']),
-        date=('29 Aralık 2026', 'December 29, 2026', '29. Dezember 2026', '29 décembre 2026'),
+        scope=tuple(x.replace('0.9.18', '0.9.20') for x in TRANSIT['scope']),
+        date=('30 Aralık 2026', 'December 30, 2026', '30. Dezember 2026', '30 décembre 2026'),
         push=p('<b>Hatırlatmalar (0.9.19 ve sonrası):</b> yalnızca sen istersen açılır ve <b>Ayarlar → Hatırlatmalar</b> bölümünden kapatılır. Telefonunda planlanır; bildirim kimliği oluşmaz, sunucumuza ya da başka bir hizmete veri gönderilmez. 0.9.18 ve önceki sürümler bildirim göndermez.',
                '<b>Reminders (0.9.19 and later):</b> they are on only if you want them, and you can switch them off in <b>Settings → Reminders</b>. They are planned on your phone; no notification ID is created and no data is sent to our server or any other service. Version 0.9.18 and earlier send no notifications.',
                '<b>Erinnerungen (ab 0.9.19):</b> Sie sind nur an, wenn du es möchtest, und lassen sich unter <b>Settings → Reminders</b> ausschalten. Geplant werden sie auf deinem Handy; es entsteht keine Benachrichtigungs-ID, und es gehen keine Daten an unseren Server oder andere Dienste. Version 0.9.18 und früher sendet keine Benachrichtigungen.',
