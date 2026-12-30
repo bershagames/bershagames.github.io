@@ -375,9 +375,10 @@ TRANSIT = dict(
 )
 
 # ---------- Block Merge Rush after 1.0.16: birthday gift (1.0.18 and later) and rating window (1.0.17 and later) ----------
-# OFF until the owner says "yayınla": 1.0.19 is the version that opens to everyone. Then: True, set today's date in BMR['date'], run build-policies.py, publish.
-BMR_BIRTHDAY = False
+# ON since 30 December 2026: 1.0.19 is open to everyone.
+BMR_BIRTHDAY = True
 if BMR_BIRTHDAY:
+    BMR['date'] = ('30 Aralık 2026', 'December 30, 2026', '30. Dezember 2026', '30 décembre 2026')
     BMR['phone'] = join(BMR['phone'], p(
         '<b>Doğum günü hediyesi (1.0.18 ve sonrası)</b> isteğe bağlıdır. İstersen yalnızca gün ve ay girersin, yıl sorulmaz. Tarih telefonunda saklanır, sunucumuza gönderilmez. Hediyeni alınca o günün tarihi oyun kaydına da yazılır; Play Games’e girdiysen kendi Google hesabındaki bulut kaydında da bulunur.',
         '<b>The birthday gift (1.0.18 and later)</b> is optional. If you want it, you enter only the day and month; we do not ask for the year. The date is stored on your phone and is not sent to our server. When you take the gift, the date of that day is also written into your save; if you are signed in to Play Games, it is also in the cloud save in your own Google account.',
