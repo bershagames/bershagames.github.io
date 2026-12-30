@@ -81,6 +81,9 @@ def page(src, path, l):
             if 'alternateName' in d:
                 d['alternateName'] = tr
             d['url'], d['description'] = url, desc
+        for x in d.get('@graph', ()):   # the studio on the home page: one address, its description in the language of the page
+            if x.get('description'):
+                x['description'] = desc
         return f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>'
     s = re.sub(r'<script type="application/ld\+json">(.*?)</script>', ld, s)
 
