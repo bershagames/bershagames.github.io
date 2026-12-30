@@ -519,6 +519,19 @@ if TEW_REMINDERS:
             p('Bildirim izni (0.9.19 ve sonrası) yalnızca hatırlatmalara “Evet” dersen istenir.', 'Notification permission (0.9.19 and later) is requested only if you say “Yes” to reminders.', 'Die Erlaubnis für Benachrichtigungen (ab 0.9.19) wird nur angefragt, wenn du Erinnerungen mit „Ja“ zustimmst.', 'L’autorisation de notification (à partir de 0.9.19) n’est demandée que si tu réponds « Oui » aux rappels.')),
     )
 
+# ---------- Block Merge Rush 1.0.20: best score of the day goes to Play Games ----------
+# OFF until the owner says "yayınla". Then: True, set the day in 'date', run build-policies.py, publish.
+BMR_120 = False
+if BMR_120:
+    BMR.update(
+        date=DATE,
+        pgs=swap(BMR['pgs'], tuple(f'<li>{x}</li>' for x in BMR_ACH), tuple(f'<li>{x}</li><li>{y}</li>' for x, y in zip(BMR_ACH, (
+            '1.0.20 sürümünden itibaren yalnızca tüm zamanların rekoru değil, günün en iyi skoru da gönderilir; günlük ve haftalık sıralamalar bunu kullanır.',
+            'from version 1.0.20, your best score of the day is sent as well as your all-time record, for the daily and weekly rankings;',
+            'wird ab Version 1.0.20 neben deinem Rekord auch dein bestes Ergebnis des Tages gesendet, für die Tages- und Wochenranglisten;',
+            'à partir de la version 1.0.20, ton meilleur score de la journée est envoyé en plus de ton record, pour les classements du jour et de la semaine ;')))),
+    )
+
 GAMES = [BMR, SIZINTI, TRANSIT]
 
 
