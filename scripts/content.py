@@ -78,7 +78,7 @@ NEWS = {
         ('0.1', DEC,
          ('Aydınlık evler, gerçek aynalar', 'Brighter homes, real mirrors', 'Hellere Wohnungen, echte Spiegel', 'Des logements plus clairs, de vrais miroirs'), [
              ('Evler gündüzleri artık gün ışığıyla aydınlanıyor.', 'Homes are now lit by daylight during the day.', 'Tagsüber fällt jetzt Tageslicht in die Wohnungen.', 'En journée, la lumière du jour éclaire maintenant les logements.'),
-             ('Bütün evlerdeki aynalarda karakterini görebiliyorsun.', 'You can see your character in the mirrors of every home.', 'In den Spiegeln aller Wohnungen siehst du deine Spielfigur.', 'Tu vois ton personnage dans les miroirs de tous les logements.'),
+             ('Yeni bir eve taşındıktan sonra da aynada karakterini görebiliyorsun.', 'You can now see your character in the mirror after moving to a new home, too.', 'Auch nach dem Umzug in eine neue Wohnung siehst du deine Spielfigur jetzt im Spiegel.', 'Tu vois maintenant ton personnage dans le miroir même après avoir emménagé dans un nouveau logement.'),
              ('Kediyi severken el artık her yerde kediye ulaşıyor.', 'When you pet the cat, your hand now reaches it wherever it sits.', 'Beim Streicheln erreicht deine Hand die Katze jetzt überall, wo sie sitzt.', 'Quand tu caresses le chat, ta main l’atteint maintenant où qu’il soit.'),
              ('Hikâyenin ara filmlerine gece pazarında geçen yeni sahneler eklendi.', 'The story films have new scenes set at the night market.', 'Die Kurzfilme der Geschichte haben neue Szenen auf dem Nachtmarkt.', 'Les courts films de l’histoire ont de nouvelles scènes au marché de nuit.'),
          ]),
