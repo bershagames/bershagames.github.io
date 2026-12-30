@@ -85,7 +85,7 @@ def page(src, path, l):
             if x.get('description'):
                 x['description'] = desc
         return f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>'
-    s = re.sub(r'<script type="application/ld\+json">(.*?)</script>', ld, s)
+    s = re.sub(r'<script type="application/ld\+json">(.*?)</script>', ld, s, flags=re.S)
 
     # links between the home and game pages stay in the language; the language menu keeps its own
     menu = re.search(r'<nav class="langs".*?</nav>', s, re.S)[0]
