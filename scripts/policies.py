@@ -428,6 +428,32 @@ if SZ_214:
         ('Google Play Faturalandırma ve reklam kimliği.', 'Google Play Billing and the advertising ID.', 'Google Play-Abrechnung und Werbe-ID.', 'facturation Google Play et identifiant publicitaire.'),
         ('Google Play Faturalandırma; 2.13.0 ve önceki sürümlerde ayrıca reklam ve reklam kimliği.', 'Google Play Billing; in version 2.13.0 and earlier also ads and the advertising ID.', 'Google Play-Abrechnung; in Version 2.13.0 und früher auch Werbung und Werbe-ID.', 'facturation Google Play ; dans la version 2.13.0 et les précédentes, aussi la publicité et l’identifiant publicitaire.'))
 
+# ---------- Sızıntı 2.15.0: vault war and gang chat ----------
+# On the site before the server and the version, as the owner asked (30 December 2026). Only here: not open to players yet, so no news and no game page.
+SZ_WAR = ('<b>Kasa savaşı (2.15.0 ve sonrası):</b> katılırsan yayınladığın kasa, saldırılar ve sonuçları, haftalık savaş puanın. Play Games adın, kasana saldıranlara, saldırdığın oyuncuya ve sıralamada görünür. Katılmak isteğe bağlıdır; kasanı istediğin an yayından kaldırabilirsin.',
+          '<b>Vault war (2.15.0 and later):</b> if you take part, the vault you publish, attacks and their results, and your weekly war points. Your Play Games name is visible to players who attack your vault, to players you attack and in the ranking. Taking part is optional; you can take your vault down at any time.',
+          '<b>Tresorkrieg, „Vault war“ (ab 2.15.0):</b> wenn du mitmachst, deinen veröffentlichten Tresor, Angriffe und ihre Ergebnisse sowie deine wöchentlichen Kriegspunkte. Deinen Play-Games-Namen sehen Spieler, die deinen Tresor angreifen, Spieler, die du angreifst, und alle in der Rangliste. Die Teilnahme ist freiwillig; du kannst deinen Tresor jederzeit zurückziehen.',
+          '<b>Guerre des coffres, « Vault war » (à partir de 2.15.0) :</b> si tu participes, le coffre que tu publies, les attaques et leurs résultats, et tes points de guerre hebdomadaires. Ton nom Play Games est visible par ceux qui attaquent ton coffre, par les joueurs que tu attaques et dans le classement. La participation est facultative ; tu peux retirer ton coffre à tout moment.')
+SZ_CHAT = ('<b>Çete sohbeti (2.15.0 ve sonrası):</b> çetene gönderdiğin hazır mesajlar. Serbest yazı yoktur. Mesajları yalnızca çeten görür.',
+           '<b>Gang chat (2.15.0 and later):</b> the ready-made messages you send to your gang. There is no free text. Only your gang sees the messages.',
+           '<b>Gang-Chat (ab 2.15.0):</b> die vorgefertigten Nachrichten, die du an deine Gang schickst. Freien Text gibt es nicht. Nur deine Gang sieht die Nachrichten.',
+           '<b>Discussion de gang (à partir de 2.15.0) :</b> les messages prédéfinis que tu envoies à ton gang. Il n’y a pas de texte libre. Seul ton gang voit les messages.')
+SZ_KEEP = (('<b>Kasa saldırıları:</b> 30 gün.', '<b>Vault attacks:</b> 30 days.', '<b>Tresorangriffe:</b> 30 Tage.', '<b>Attaques de coffres :</b> 30 jours.'),
+           ('<b>Çete sohbeti mesajları:</b> en çok 7 gün.', '<b>Gang chat messages:</b> up to 7 days.', '<b>Nachrichten im Gang-Chat:</b> höchstens 7 Tage.', '<b>Messages de la discussion de gang :</b> 7 jours au maximum.'))
+SIZINTI.update(
+    scope=tuple(x.replace('2.14.0', '2.15.0') for x in SIZINTI['scope']),
+    date=('30 Aralık 2026', 'December 30, 2026', '30. Dezember 2026', '30 décembre 2026'),
+    server=swap(SIZINTI['server'], tuple(f'<li>{x}</li>' for x in LOGS), tuple(f'<li>{a}</li><li>{b}</li><li>{c}</li>' for a, b, c in zip(SZ_WAR, SZ_CHAT, LOGS))),
+    push=join(swap(SIZINTI['push'],
+        ('sadece hediye ve destek cevabı haberi için kullanılır.', 'used only for news about gifts and support answers.', 'dienen nur Hinweisen zu Geschenken und Supportantworten.', 'ne servent qu’à annoncer cadeaux et réponses de l’assistance.'),
+        ('sadece hediye, destek cevabı ve 2.15.0 sürümünden itibaren kasana saldırı haberi için kullanılır.', 'used only for news about gifts, support answers and, from version 2.15.0, attacks on your vault.', 'dienen nur Hinweisen zu Geschenken, Supportantworten und ab Version 2.15.0 zu Angriffen auf deinen Tresor.', 'ne servent qu’à annoncer les cadeaux, les réponses de l’assistance et, à partir de la version 2.15.0, les attaques contre ton coffre.')),
+        p('Kasaya saldırı bildirimini oyunun ayarlarından ayrıca kapatabilirsin.', 'You can switch off notifications about attacks on your vault separately in the game settings.', 'Hinweise auf Angriffe auf deinen Tresor kannst du in den Spieleinstellungen einzeln ausschalten.', 'Tu peux désactiver séparément les notifications d’attaque contre ton coffre dans les réglages du jeu.')),
+    keep=swap(SIZINTI['keep'], tuple(f'<li>{x}</li>' for x in SERVER_KEEP), tuple(f'<li>{a}</li><li>{b}</li><li>{c}</li>' for a, b, c in zip(SERVER_KEEP, *SZ_KEEP))),
+    delete=swap(SIZINTI['delete'],
+        ('çete üyeliğin ve destek mesajların', 'gang membership and support messages', 'Gang-Mitgliedschaft und Supportnachrichten', 'ton appartenance à un gang et tes messages d’assistance'),
+        ('çete üyeliğin, çete sohbeti mesajların, kasan, saldırıların, savaş puanın ve destek mesajların', 'gang membership, gang chat messages, vault, attacks, war points and support messages', 'Gang-Mitgliedschaft, Nachrichten im Gang-Chat, deinen Tresor, deine Angriffe, Kriegspunkte und Supportnachrichten', 'ton appartenance à un gang, tes messages de discussion de gang, ton coffre, tes attaques, tes points de guerre et tes messages d’assistance')),
+)
+
 # ---------- Transit Empire 0.9.18: our gift server (LiveOps) ----------
 # ON: 0.9.19 went to the closed test in December 2026; 0.9.17 and 0.9.18 never came out on their own.
 # Same server as Block Merge Rush and Sızıntı, so hosts, logs and keeping time are their checked texts.

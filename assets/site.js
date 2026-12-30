@@ -16,7 +16,10 @@
   /* only a language the visitor chose earlier moves them on from the Turkish address; the browser language is just offered */
   if (own && here === 'tr' && T[saved] && saved !== 'tr') { location.replace(link(saved).getAttribute('href') + location.search + location.hash); return; }
   let doc = null; try { doc = sessionStorage.getItem('bg-doc'); } catch (_) {}
-  const wish = T[doc] ? doc : T[saved] ? saved : browser;
+  /* documents: ?lang=tr|en|de|fr (the games open them so), else the language of the linked section (#en-1), else as chosen before or the browser's */
+  const asked = own ? null : ((new URLSearchParams(location.search).get('lang') || '').match(/^(tr|en|de|fr)(?:[-_]\w+)?$/i) || location.hash.match(/^#(en|de|fr)-/) || [])[1]?.toLowerCase();
+  if (asked) try { sessionStorage.setItem('bg-doc', asked); } catch (_) {}
+  const wish = asked || (T[doc] ? doc : T[saved] ? saved : browser);
   /* gameplay videos: load and play only while on screen; not on their own with reduced motion or data saver */
   const vids = [...document.querySelectorAll('video[data-vid]')], calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !!navigator.connection?.saveData;
   let lang = 'tr';
@@ -60,6 +63,7 @@
     box.addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;
       store(b.dataset.set); try { sessionStorage.setItem('bg-doc', b.dataset.set); } catch (_) {}
+      if (asked) history.replaceState(null, '', location.pathname);   /* the choice beats the language in the address, also after a reload */
       show(b.dataset.set);
     });
     show(wish);

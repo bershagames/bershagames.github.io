@@ -208,4 +208,17 @@ FAQ = [
 # Ready but NOT on the site: versions that are not open to everyone yet. On release day move the entry to the top of its game in NEWS,
 # the answer to FAQ, and do what "page" says.
 WAITING = {
+    'transit 0.9.20': {   # goes on the site when the owner says it is in the closed test. Same day: scope and date 0.9.20 in scripts/policies.py (TRANSIT; no other policy change).
+        # Lines 3 and 4 (cloud save): not confirmed on a real phone yet. Ask before publishing them.
+        'news': ('0.9.20', DEC,   # month it reaches the testers
+                 ('Haritada fırtına var', 'Storms on the map', 'Stürme auf der Karte', 'Tempêtes sur la carte'), [
+                     ('Fırtınalar artık haritada görünür ve yalnız yolu oradan geçen gemi ve uçak hatlarını etkiler.', 'Storms now appear on the map and only affect ship and air routes that run through them.', 'Stürme erscheinen jetzt auf der Karte und betreffen nur Schiffs- und Fluglinien, die hindurchführen.', 'Les tempêtes apparaissent maintenant sur la carte et ne touchent que les lignes de bateau et d’avion qui les traversent.'),
+                     ('Her hat için içinden geçmeyi, etrafından dolaşmayı ya da beklemeyi seçersin.', 'For each route you choose to go through, go around or wait.', 'Für jede Linie entscheidest du: hindurch, außen herum oder warten.', 'Pour chaque ligne, tu choisis de traverser, de contourner ou d’attendre.'),
+                     ('Buluttaki kaydın, sen onaylamadan başka bir kayıtla değiştirilmez.', 'Your cloud save is never replaced by another one without your confirmation.', 'Dein Cloud-Spielstand wird nie ohne deine Bestätigung durch einen anderen ersetzt.', 'Ta sauvegarde cloud n’est jamais remplacée par une autre sans ta confirmation.'),
+                     ('Yeni telefonda şirketini ana menüden buluttan geri yükleyebilirsin.', 'On a new phone you can restore your company from the cloud in the main menu.', 'Auf einem neuen Handy stellst du deine Firma im Hauptmenü aus der Cloud wieder her.', 'Sur un nouveau téléphone, tu peux restaurer ton entreprise depuis le cloud dans le menu principal.'),
+                 ]),
+        'faq': ('yedek', ('Transit’te otomatik yedeğim neden bekliyor?', 'Why is my automatic backup waiting in Transit Empire?', 'Warum wartet meine automatische Sicherung in Transit Empire?', 'Pourquoi ma sauvegarde automatique est-elle en attente dans Transit Empire ?'), [
+            ('Bulutta başka ya da daha ileri bir kaydın var. Ayarlar > Hesap’tan üzerine yazabilir ya da ana menüden geri yükleyebilirsin.', 'The cloud holds another or a further save. Overwrite it in Settings > Account or restore it from the main menu.', 'In der Cloud liegt ein anderer oder weiter fortgeschrittener Spielstand. Überschreib ihn unter Settings > Account oder stell ihn im Hauptmenü wieder her.', 'Le cloud contient une autre sauvegarde ou une partie plus avancée. Remplace-la dans Settings > Account ou restaure-la depuis le menu principal.')], None),
+        'page': 'No change on the game page, no pictures. The game opens /legal/transit-empire-world/ and /data-deletion.html: never change these addresses.',
+    },
 }
