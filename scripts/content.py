@@ -146,7 +146,7 @@ H = {
     'mail': ('E-posta adresin', 'Your email address', 'Deine E-Mail-Adresse', 'Ton adresse e-mail'),
     'text': ('Ne oldu?', 'What happened?', 'Was ist passiert?', 'Que s’est-il passé ?'),
     'texthint': ('Telefonunun modelini ve oyunun sürümünü de yazarsan daha hızlı çözeriz. Şifre ya da kart bilgisi yazma.', 'Add your phone model and the game version and we can fix it faster. Never send passwords or card details.', 'Mit Handymodell und Spielversion können wir schneller helfen. Schick nie Passwörter oder Kartendaten.', 'Indique le modèle de ton téléphone et la version du jeu, nous irons plus vite. N’envoie jamais de mot de passe ni de données de carte.'),
-    'use': ('Mesajın bize Google üzerinden e-posta olarak gelir, sadece sana cevap vermek için kullanırız.', 'Your message reaches us by email through Google and is used only to answer you.', 'Deine Nachricht erreicht uns per E-Mail über Google und dient nur dazu, dir zu antworten.', 'Ton message nous arrive par e-mail via Google et ne sert qu’à te répondre.'),
+    'use': ('Mesajın bize Google üzerinden e-posta olarak gelir ve sunucumuzda durur, sadece sana cevap vermek için kullanırız.', 'Your message reaches us by email through Google and is kept on our server. We use it only to answer you.', 'Deine Nachricht erreicht uns per E-Mail über Google und liegt auf unserem Server. Wir nutzen sie nur, um dir zu antworten.', 'Ton message nous arrive par e-mail via Google et est conservé sur notre serveur. Il ne sert qu’à te répondre.'),
     'send': ('Mesajı gönder', 'Send message', 'Nachricht senden', 'Envoyer le message'),
     'wait': ('Gönderiliyor…', 'Sending…', 'Wird gesendet…', 'Envoi…'),
     'ok': ('Mesajın bize ulaştı', 'We have your message', 'Deine Nachricht ist da', 'Ton message est arrivé'),
@@ -211,6 +211,27 @@ FAQ = [
         ('Her oyunun içinde silme seçeneği var. Adımları tek sayfada topladık.', 'Every game has a delete option inside. All the steps are on one page.', 'Jedes Spiel hat eine Löschfunktion. Alle Schritte stehen auf einer Seite.', 'Chaque jeu a une option de suppression. Toutes les étapes sont sur une seule page.')],
      ('/data-deletion.html', ('Veri silme adımları', 'Data deletion steps', 'Schritte zum Löschen', 'Étapes de suppression'))),
 ]
+
+# News written in the panel (assets/panel.json) that are newer than the lists above: built into the pages, too.
+def _panel():
+    import json, re
+    from pathlib import Path
+    f = Path(__file__).resolve().parents[1] / 'assets/panel.json'
+    num = lambda v: [int(x) for x in re.findall(r'\d+', v)]
+    months = (('Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'),
+              ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'),
+              ('Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'),
+              ('Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'))
+    langs = ('tr', 'en', 'de', 'fr')
+    for n in reversed(json.loads(f.read_text(encoding='utf-8'))['news'] if f.is_file() else []):
+        old = NEWS[n['game']]
+        if old and num(n['version']) <= num(old[0][0]):
+            continue
+        y, m = n['month'].split('-')
+        old.insert(0, (n['version'], tuple(f'{l[int(m) - 1]} {y}' for l in months), tuple(n['title'][l] for l in langs), list(zip(*(n['items'][l] for l in langs)))))
+
+
+_panel()
 
 # Ready but NOT on the site: versions that are not open to everyone yet. On release day move the entry to the top of its game in NEWS,
 # the answer to FAQ, and do what "page" says.

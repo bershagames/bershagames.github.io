@@ -124,3 +124,6 @@ h1{margin:0;font-weight:800;line-height:1.02;letter-spacing:-.025em}
 .toc{margin:1.2rem 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.toc summary{min-height:52px;padding:.8rem 0;font-weight:800;cursor:pointer}.toc ol{margin:0 0 1rem;padding-left:1.8rem;columns:2;column-gap:2rem}.doc .toc li{margin:0;padding:.35rem 0;break-inside:avoid}.doc .toc a{text-decoration:none}.doc .toc a:hover{text-decoration:underline}
 .doc section>h2[id]{padding-top:1.4rem;border-top:1px solid var(--line)}.doc section ul{padding-left:1.3rem}.doc .pols{padding:0}.delgame{padding:1rem 0 1.6rem;border-top:1px solid var(--line)}.delgame .polhead{margin:1rem 0 .5rem}
 @media(max-width:560px){.toc ol{columns:1}.polhead{align-items:flex-start;gap:.9rem}.polhead img{width:56px;height:56px}}
+/* notice from the panel */
+.pnotice{display:flex;align-items:center;justify-content:center;gap:.6rem;padding:.35rem .6rem .35rem 1rem;background:var(--mint);color:#0c0628;font-weight:700;text-align:center}.pnotice a{color:inherit;text-underline-offset:.2em}.pnotice button{flex:none;width:44px;height:44px;border:0;background:none;color:inherit;font-size:1.5rem;line-height:1;cursor:pointer}
+.nlist>article+article{margin-top:2rem}
