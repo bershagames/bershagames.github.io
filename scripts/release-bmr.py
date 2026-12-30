@@ -74,8 +74,8 @@ if WINTER:
              + tag('h2', ('Kış etkinliği sürüyor', 'The winter event is on', 'Das Winter-Event läuft', 'L’événement d’hiver est en cours'))
              + tag('p', ('Oynadıkça kar tanesi topla; Kar Taneli Blok Çerçevesi’ni ve Buz Kristali Blokları’nı kazan. Etkinlik 15 Ocak’ta bitiyor.',
                          'Collect snowflakes as you play and win the Snowflake Block Border and Ice Crystal Blocks. The event ends on January 15.',
-                         'Sammle beim Spielen Schneeflocken und gewinne den Schneeflocken-Blockrahmen und die Eiskristall-Blöcke. Das Event endet am 15. Januar.',
-                         'Récolte des flocons en jouant et gagne la bordure à flocons et les blocs de cristal de glace. L’événement se termine le 15 janvier.'))
+                         'Sammle beim Spielen Schneeflocken und gewinne den Schneeflocken-Blockrand und die Eiskristall-Blöcke. Das Event endet am 15. Januar.',
+                         'Récolte des flocons en jouant et gagne la Bordure flocon et les Blocs cristal de glace. L’événement se termine le 15 janvier.'))
              + '</div></section>\n<section class="gfeat themes">')
 f.write_text(s, encoding='utf-8')
 print('Block Merge Rush 1.0.19 opened, winter event', 'included.' if WINTER else 'left out.')
