@@ -81,9 +81,24 @@ def page(src, path, l):
             if 'alternateName' in d:
                 d['alternateName'] = tr
             d['url'], d['description'] = url, desc
-        for x in d.get('@graph', ()):   # the studio on the home page: one address, its description in the language of the page
+        for x in d.get('@graph', ()):   # one address for the studio and each game, texts in the language of the page
+            kind = x['@type'] if isinstance(x['@type'], str) else x['@type'][0]
             if x.get('description'):
                 x['description'] = desc
+            if kind == 'VideoGame':
+                tr, name = x['name'], x.get('alternateName', x['name'])
+                x['name'], x['url'] = name, url
+                if 'alternateName' in x:
+                    x['alternateName'] = tr
+                if 'installUrl' in x:
+                    x['installUrl'] += f'&hl={l}'
+            elif kind == 'WebPage':
+                x.update({'@id': f'{url}#webpage', 'url': url, 'name': title, 'inLanguage': l, 'breadcrumb': {'@id': f'{url}#breadcrumb'}})
+            elif kind == 'BreadcrumbList':
+                home, game = x['itemListElement']
+                x['@id'], home['item'], game['item'], game['name'] = f'{url}#breadcrumb', f'{SITE}/{l}/', url, name
+            if 'mainEntityOfPage' in x:
+                x['mainEntityOfPage'] = {'@id': f'{url}#webpage'}
         return f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>'
     s = re.sub(r'<script type="application/ld\+json">(.*?)</script>', ld, s, flags=re.S)
 
@@ -91,7 +106,7 @@ def page(src, path, l):
     menu = re.search(r'<nav class="langs".*?</nav>', s, re.S)[0]
     s = s.replace(menu, '\0')
     s = re.sub(r'href="/(#[\w-]*|games/[^"]*|(?:news|support|test)/[^"]*)?"', lambda m: f'href="/{l}/{m[1] or ""}"', s)
-    s = re.sub(r'(store/apps/details\?id=[\w.]+)"( data-play)?', rf'\1&amp;hl={l}"\2', s) if 'data-play' in s else s
+    s = re.sub(r'(href="[^"]*store/apps/details\?id=[\w.]+)"', rf'\1&amp;hl={l}"', s) if 'data-play' in s else s
     for tr, d in LABELS.items():
         s = s.replace(f'aria-label="{tr}"', f'aria-label="{d[l]}"')
     menu = menu.replace(' aria-current="true"', '').replace(f'data-set="{l}"', f'data-set="{l}" aria-current="true"')
